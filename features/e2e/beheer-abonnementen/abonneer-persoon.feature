@@ -114,6 +114,9 @@ Daarmee krijgt de abonnee gebeurtenissen op de persoon voor alle gebeurtenistype
       Als de abonnee 'jz' van afnemer 'Gemeente Amsterdam' zich abonneert voor persoon 'Jan'
       Dan is de response '400 Bad Request' met de volgende velden
       * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
+      * heeft de response invalidParams met de volgende gegevens
+        | code     | name                | reason                                              |
+        | notFound | burgerservicenummer | De opgegeven persoonidentificatie is niet gevonden. |
 
       Voorbeelden:
         | reden |
