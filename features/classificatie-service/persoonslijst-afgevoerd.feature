@@ -37,4 +37,3 @@ Functionaliteit: Gebeurtenis wanneer de persoonslijst van een persoon is afgevoe
       Dan is een 'persoonslijst-afgevoerd' gebeurtenis gepubliceerd met de volgende data
       * A-nummer 9000000001
       * datum opschorting bijhouding '15-09-2026'
-      * Omschrijving reden opschorting bijhouding 'F'

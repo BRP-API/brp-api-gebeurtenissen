@@ -10,7 +10,7 @@ Functionaliteit: Gebeurtenis wanneer het A-nummer van een persoon wijzigt
   2. er zijn twee persoonslijsten van één persoon (dubbelinschrijving): op de overbodig geworden persoonslijst wordt een verwijzing opgenomen naar de overblijvende persoonslijst.
 
   De 1e reden leidt tot gebeurtenistype 'a-nummer-gewijzigd'.
-  De 2e reden leidt tot gebeurtenistype 'dubbelinschrijving-opgelost.a-nummer-gewijzigd'. Zie dubbelinschrijving-opgelost.a-nummer-gewijzigd.feature.
+  De 2e reden leidt tot gebeurtenistype 'volgend-a-nummer'. Zie volgend-a-nummer.feature.
   
   De gebeurtenis 'a-nummer-gewijzigd' is te herkennen aan het wijzigen van A-nummer (01.01.10) en vullen van Vorig A-nummer (01.20.10). Vorig A-nummer (01.20.10) is gelijk aan het historisch geworden A-nummer (51.01.10).
 

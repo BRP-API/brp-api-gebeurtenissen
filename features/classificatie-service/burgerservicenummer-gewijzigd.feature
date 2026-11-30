@@ -5,7 +5,7 @@ Functionaliteit: Gebeurtenis wanneer het burgerservicenummer van een persoon wij
 
   Zie https://www.rvig.nl/hup/wijzigen-bsn
 
-  De gebeurtenis 'burgerservicenummer-gewijzigd' is te herkennen aan het wijzigen van burgerservicenummerr (01.01.20).
+  De gebeurtenis 'burgerservicenummer-gewijzigd' is te herkennen aan het wijzigen van burgerservicenummer (01.01.20).
 
   Regel: Als het burgerservicenummer van de persoon is gewijzigd, dan heeft gebeurtenis 'burgerservicenummer-gewijzigd' plaatsgevonden
 
