@@ -78,9 +78,9 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
 
     Scenario: Een gebeurtenis is verstrekt en de afnemerID wordt opgenomen in de protocollering
       Gegeven abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft een gebeurtenis verstrekt gekregen van 'Jan'
-      Dan is 'afnemer_code' in de protocollering van 'Jan' gelijk aan de waarde in afnemerID in de claims in de token bij de vraag om gebeurtenissen
+      Dan is 'afnemer_code' in de protocollering van 'Jan' gelijk aan de afnemerId van afnemer 'Gemeente Amsterdam'
 
-  Regel: In de protocollering van een gebeurtenis wordt de pl_id uit de claims van de afnemer opgenomen
+  Regel: In de protocollering van een gebeurtenis wordt de pl_id van de persoonslijst opgenomen
     De technische sleutel van de persoonslijst in de database 'pl_id' van de persoon waarvan de gebeurtenis is verstrekt
     wordt gevuld in kolom pl_id van de protocollering.
 
@@ -98,7 +98,7 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
 
     Scenario: Een gebeurtenis is verstrekt en de protocollering krijgt initieel de aanduiding dat deze niet verwerkt is
       Gegeven abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft een gebeurtenis verstrekt gekregen van 'Jan'
-      Dan is 'verwerkt' in de protocollering van 'Jan' gelijk aan true
+      Dan is 'verwerkt' in de protocollering van 'Jan' gelijk aan false
 
   Regel: In de protocollering van gebeurtenistype "nl.brp.verhuisd.naar-buitenland" wordt rubrieken "GXVH01, 010120, PAVP01" opgenomen
     Dit wordt opgenomen in kolom "request_gevraagde_rubrieken" van de protocollering.
