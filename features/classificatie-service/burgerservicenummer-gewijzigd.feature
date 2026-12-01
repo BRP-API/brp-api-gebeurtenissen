@@ -23,5 +23,4 @@ Functionaliteit: Gebeurtenis wanneer het burgerservicenummer van een persoon wij
       Als het burgerservicenummer wordt gewijzigd naar 000000024
       Dan is een 'burgerservicenummer-gewijzigd' gebeurtenis gepubliceerd met de volgende data
       * A-nummer 9000000002
-      * het historisch geworden burgerservicenummer 000000012
       * het actuele burgerservicenummer 000000024
