@@ -19,7 +19,7 @@ export class PersoonFactory {
     context.actuelePersoon = aanduiding;
 
     if (!persoon) {
-      persoon = new Persoon(undefined, undefined, aanduiding);
+      persoon = new Persoon(undefined, '123456789', aanduiding);
       context.personen[aanduiding] = persoon;
 
       await createPersoon(persoon);
