@@ -18,8 +18,8 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
   De elementnummers worden opgenomen in kolom "request_gevraagde_rubrieken".
 
   Achtergrond:
-    Gegeven de persoon 'Jan' is geregistreerd in de BRP
-    En de persoon 'Piet' is geregistreerd in de BRP
+    Gegeven de persoon 'Jan' is geregistreerd in de BRP met burgerservicenummer '123456788'
+    En de persoon 'Piet' is geregistreerd in de BRP met burgerservicenummer '123456789'
     En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
     En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
     En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'szw' geregistreerd
