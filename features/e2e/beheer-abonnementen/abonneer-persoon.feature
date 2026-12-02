@@ -116,8 +116,8 @@ Daarmee krijgt de abonnee gebeurtenissen op de persoon voor alle gebeurtenistype
       Dan is de response '400 Bad Request' met de volgende velden
       * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
       * heeft de response invalidParams met de volgende gegevens
-        | code     | name                | reason                                              |
-        | notFound | burgerservicenummer | De opgegeven persoonidentificatie is niet gevonden. |
+        | code     | name      | reason                                              |
+        | notFound | 123456789 | De opgegeven persoonidentificatie is niet gevonden. |
 
       Voorbeelden:
         | reden |

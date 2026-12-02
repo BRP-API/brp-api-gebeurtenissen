@@ -15,6 +15,7 @@ import {
   createLo3AdresDeleteStatement,
   createLo3PersoonDeleteStatements,
   createLo3PersoonLijstUpdateStatement,
+  createLo3PersoonUpdateStatement,
 } from './sql-statements-factory.js';
 
 export async function createAdres(adres: Adres): Promise<Adres> {
@@ -44,11 +45,7 @@ export async function updatePersoon(
   property: string,
   value: string,
 ): Promise<void> {
-  const statement = createLo3PersoonLijstUpdateStatement(
-    persoon,
-    property,
-    value,
-  );
+  const statement = createLo3PersoonUpdateStatement(persoon, property, value);
 
   await PostgresqlManager.getInstance().execute(statement);
 }
