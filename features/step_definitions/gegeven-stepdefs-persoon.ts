@@ -38,3 +38,26 @@ Given(
     await PersoonFactory.create(this.context, persoonAanduiding);
   },
 );
+
+Given(
+  'de persoon {string} is geregistreerd in de BRP met burgerservicenummer {string}',
+  async function (persoonAanduiding: string, bsn: string) {
+    await PersoonFactory.createWithBSN(this.context, persoonAanduiding, bsn);
+  },
+);
+
+Given(
+  'de persoonslijst van {string} is opgeschort met reden {string}',
+
+  async function (persoonAanduiding: string, reden: string) {
+    const persoon = await PersoonFactory.create(
+      this.context,
+      persoonAanduiding,
+    );
+
+    await PersoonFactory.update(this.context, persoon, undefined, [
+      'bijhouding_opschort_reden',
+      reden,
+    ]);
+  },
+);
