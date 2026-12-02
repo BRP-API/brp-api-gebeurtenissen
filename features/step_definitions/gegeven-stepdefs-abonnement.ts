@@ -397,7 +397,6 @@ async function abonneerPersonen(
   const persoonAanduiding = Object.keys(context.personen)[
     (abonnementNummer - 1) % aantalPersonen
   ];
-
   const persoon = await PersoonFactory.create(context, persoonAanduiding);
 
   const groepNaam =
