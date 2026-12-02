@@ -40,19 +40,24 @@ Given(
 );
 
 Given(
-  'de persoonslijst van {string} met burgerservicenummer {string} is opgeschort met reden {string}',
+  'de persoon {string} is geregistreerd in de BRP met burgerservicenummer {string}',
+  async function (persoonAanduiding: string, bsn: string) {
+    await PersoonFactory.createWithBSN(this.context, persoonAanduiding, bsn);
+  },
+);
 
-  async function (persoonAanduiding: string, bsn: string, reden: string) {
+Given(
+  'de persoonslijst van {string} is opgeschort met reden {string}',
+
+  async function (persoonAanduiding: string, reden: string) {
     const persoon = await PersoonFactory.create(
       this.context,
       persoonAanduiding,
     );
 
-    await PersoonFactory.update(
-      this.context,
-      persoon,
-      ['burger_service_nr', bsn],
-      ['bijhouding_opschort_reden', reden],
-    );
+    await PersoonFactory.update(this.context, persoon, undefined, [
+      'bijhouding_opschort_reden',
+      reden,
+    ]);
   },
 );

@@ -28,6 +28,28 @@ export class PersoonFactory {
     return persoon;
   }
 
+  static async createWithBSN(
+    context: any,
+    aanduiding: string,
+    bsn: string,
+  ): Promise<Persoon> {
+    if (!context.personen) {
+      context.personen = {};
+    }
+
+    let persoon = context.personen[aanduiding];
+    context.actuelePersoon = aanduiding;
+
+    if (!persoon) {
+      persoon = new Persoon(undefined, bsn, aanduiding);
+      context.personen[aanduiding] = persoon;
+
+      await createPersoon(persoon);
+    }
+
+    return persoon;
+  }
+
   static async update(
     context: any,
     persoon: Persoon,

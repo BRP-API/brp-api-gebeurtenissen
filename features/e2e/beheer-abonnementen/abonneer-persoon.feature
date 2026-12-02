@@ -108,8 +108,8 @@ Daarmee krijgt de abonnee gebeurtenissen op de persoon voor alle gebeurtenistype
 
   Regel: Een 'AbonnementOpPersoonGeregistreerd' gebeurtenis wordt niet gepubliceerd als de abonnee aboneert op een persoon die met reden 'F' (fout) of 'W' (wissen) is opgeschort
     Abstract Scenario: Een abonnee abonneert zich op een gebeurtenissen groep voor een persoon, maar de persoon is opgeschort met reden '<reden>'
-      Gegeven de persoon 'Piet' is geregistreerd in de BRP
-      En de persoonslijst van 'Piet' met burgerservicenummer '123456789' is opgeschort met reden '<reden>'
+      Gegeven de persoon 'Piet' is geregistreerd in de BRP met burgerservicenummer '123456789'
+      En de persoonslijst van 'Piet' is opgeschort met reden '<reden>'
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
       En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de abonnee 'jz' van afnemer 'Gemeente Amsterdam' zich abonneert op de persoon met burgerservicenummer '123456789' voor de groep 'client'
@@ -117,7 +117,7 @@ Daarmee krijgt de abonnee gebeurtenissen op de persoon voor alle gebeurtenistype
       * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
       * heeft de response invalidParams met de volgende gegevens
         | code     | name                | reason                                              |
-        | notFound | burgerservicenummer | De opgegeven persoonidentificatie is niet gevonden. |
+        | notfound | burgerservicenummer | De opgegeven persoonidentificatie is niet gevonden. |
 
       Voorbeelden:
         | reden |
