@@ -26,6 +26,12 @@ uitvoeren van bijv. de scenario op regel 16 in het features/verhuisd.intergemeen
 ```
 npx cucumber-js features/verhuisd.intergemeentelijk.feature:16 -p debug
 ```
+
+## Valideren met het specs-runner image
+
+Zonder Node, met alleen Docker: zie
+[Features valideren met het specs-runner image](../docs/how-to/features-valideren-met-het-specs-runner-image.md).
+
 ## Opbouw van de features
 De features zijn ingedeeld naar doelgroep voor de functionaliteit. Hierbij onderscheiden we vier doelgroepen:
 - afnemers die abonnees beheren: zie /features/beheer-abonnees

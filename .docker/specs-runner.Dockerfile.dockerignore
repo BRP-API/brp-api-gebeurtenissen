@@ -1,0 +1,27 @@
+# Welke bestanden in het specs-runner image komen (.docker/specs-runner.Dockerfile).
+#
+# Docker gebruikt dit bestand in plaats van een .dockerignore in de root, omdat het naast de
+# Dockerfile staat en <Dockerfile>.dockerignore heet (BuildKit, standaard in Docker Desktop en
+# docker compose).
+#
+# De syntax lijkt op .gitignore: eerst alles uitsluiten (*), daarna met ! opnemen wat erin moet.
+# Verschillen met .gitignore:
+# - Een patroon is altijd relatief aan de root van de repository. `*.feature` matcht alleen in de root;
+#   gebruik `features/**/*.feature` voor elke diepte.
+# - ** matcht nul of meer mappen: features/**/*.feature matcht ook features/x.feature.
+# - Een latere regel wint van een eerdere.
+#
+# Neem alleen *.feature-bestanden op: de step definitions zitten in het base image
+# (ghcr.io/brp-api/brp-specs-runner). features/step_definitions/ en features/docs/ horen bij de oude
+# runner en blijven erbuiten.
+#
+# Een feature die je opneemt maar waarvoor het base image geen step definitions heeft, faalt met
+# 'undefined' stappen. Zet zo'n scenario op @to-do, of neem de feature (nog) niet op.
+
+*
+
+# Het entrypoint van het image.
+!.docker/specs-runner/run.sh
+
+# Features.
+!features/mutatie-service/**/*.feature

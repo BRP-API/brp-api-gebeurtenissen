@@ -1,6 +1,6 @@
 #language: nl
 
-@MutatieService
+@mutatie-api
 Functionaliteit: Registreren van een persoon in de BRP
 
   Als consumer van BRP API gebeurtenissen

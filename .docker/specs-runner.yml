@@ -1,0 +1,87 @@
+# De features van deze repository draaien met het specs-runner image (.docker/specs-runner.Dockerfile).
+# De features zitten in het image; er wordt niets gemount behalve de rapportenmap.
+#
+# Korter: scripts/specs-run.sh (zie scripts/specs-run.sh --help). Het script controleert vooraf
+# Docker en het image, maakt test-reports/ aan, zet op Linux HOST_UID/HOST_GID en kent --mock.
+#
+# Bouwen (vanuit de root van deze repository; het base image komt van ghcr.io, dus eerst
+# `docker login ghcr.io`, of bouw het in brp-shared-test-containers):
+#   docker compose -f .docker/specs-runner.yml build
+# Draaien:
+#   docker compose -f .docker/specs-runner.yml run --rm specs-runner mutatie-api
+#   docker compose -f .docker/specs-runner.yml run --rm specs-runner \
+#     -p debug features/mutatie-service/registreren-van-adres.feature:12
+#
+# `run` en niet `up`: alles na de servicenaam gaat naar het entrypoint (scope, feature-paden, `:regel`,
+# `-p debug`, `-p mock`), en de exitcode van cucumber-js wordt de exitcode van het commando.
+#
+# Variabelen (de standaardwaarden staan in src/shared/config.ts van brp-specs-runner en passen bij
+# brp-api-network):
+#   MUTATIE_BASE_URL      standaard http://mutatie-service:8000; service in je IDE:
+#                         http://host.docker.internal:8000
+#   TOKEN_URL, CLIENT_ID, CLIENT_SECRET   Keycloak
+#   PG_HOST, PG_PORT, PG_DATABASE, PG_USER, PG_PASSWORD   testdata-db
+#   OPRUIMEN_VIA          sql (standaard) of api
+#   REPORTS_DIR           map voor de rapporten, standaard ../test-reports
+#   SPECS_RUNNER_VERSION  tag van het base image bij het bouwen, standaard latest
+#
+# Op Linux eerst de rapportenmap aanmaken en de eigen uid meegeven:
+#   mkdir -p test-reports && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose ... run --rm specs-runner
+
+# Eigen projectnaam. Zonder naam gebruikt compose de mapnaam (.docker -> 'docker'), dezelfde als de
+# andere compose-files hier op brp-api-network. Compose zou die containers dan als 'orphans' zien, en
+# --remove-orphans zou ze verwijderen.
+name: brp-api-gebeurtenissen-specs-runner
+
+services:
+  specs-runner:
+    build:
+      context: ..
+      dockerfile: .docker/specs-runner.Dockerfile
+      args:
+        SPECS_RUNNER_VERSION: ${SPECS_RUNNER_VERSION:-latest}
+    # Nog niet gepubliceerd: alleen lokaal gebouwd. De naam is alvast die op ghcr.io.
+    image: ghcr.io/brp-api/brp-api-gebeurtenissen-specs-runner:latest
+    environment:
+      # Zonder waarde: compose geeft de variabele alleen door als hij in de shell staat. Anders geldt
+      # de standaard uit config.ts van brp-specs-runner, zodat er één plek met standaarden is.
+      - MUTATIE_BASE_URL
+      - TOKEN_URL
+      - CLIENT_ID
+      - CLIENT_SECRET
+      - OPRUIMEN_VIA
+      - PG_HOST
+      - PG_PORT
+      - PG_DATABASE
+      # Security: root/root is een bewust zwakke standaard voor de lokale testdata-db.
+      # Overschrijf via omgevingsvariabelen.
+      - PG_USER=${PG_USER:-root}
+      - PG_PASSWORD=${PG_PASSWORD:-root}
+    volumes:
+      # Rapporten (JSON, summary, HTML en step-summary.md) komen in REPORTS_DIR/cucumber-js/.
+      # Privacy: de rapporten bevatten de gelogde requests en responses (testdata); test-reports/
+      # staat in .gitignore.
+      - type: bind
+        source: ${REPORTS_DIR:-../test-reports}
+        target: /specs/test-reports
+    # Schrijven in de gemounte rapportenmap gebeurt met de uid/gid van de host-gebruiker. Op Linux
+    # (CI) mag `node` (uid 1000) anders niet schrijven in een map van de runner. Maak de map vooraf
+    # aan (mkdir -p), anders maakt Docker hem op Linux aan als root. Op macOS en Windows regelt
+    # Docker Desktop de rechten zelf.
+    # Security: nog steeds geen root, ook als HOST_UID niet is gezet.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    extra_hosts:
+      # Zodat host.docker.internal ook op Linux werkt (Docker Desktop kent hem al): voor een
+      # service die in de IDE draait.
+      - host.docker.internal:host-gateway
+    security_opt:
+      # Security: geen extra rechten via setuid/setgid-binaries (defense in depth).
+      - no-new-privileges:true
+    networks:
+      - brp-api-network
+
+networks:
+  # Zelfde netwerk als de andere compose-files, zodat de runner `db`, `keycloak` en
+  # `mutatie-service` op naam vindt.
+  brp-api-network:
+    name: brp-api-network
