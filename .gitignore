@@ -4,7 +4,17 @@ test-reports/
 
 .env
 
-.idea
-.vscode
+# IDE (Visual Studio, IntelliJ IDEA, VS Code)
+.vs/
+.idea/
+*.iml
+.vscode/*
+# Gedeelde debugconfiguratie mag in git.
+!.vscode/launch.json
+
+# OS
+.DS_Store
+Thumbs.db
+
 cucumber.json
 .ai
