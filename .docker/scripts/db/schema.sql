@@ -304,10 +304,11 @@ CREATE TABLE public.haalcentraal_vraag (
 
 ALTER TABLE public.haalcentraal_vraag OWNER TO haalcentraal;
 
+--
 -- Name: haalcentraal_gebeurtenissen; Type: TABLE; Schema: public; Owner: haalcentraal
 --
 
-CREATE TABLE public.haalcentraal_gebeurtenissen ( LIKE public.haalcentraal_vraag INCLUDING ALL, burger_service_nr bigint );
+CREATE TABLE public.haalcentraal_gebeurtenissen ( LIKE public.haalcentraal_vraag INCLUDING ALL );
 
 
 ALTER TABLE public.haalcentraal_gebeurtenissen OWNER TO haalcentraal;
