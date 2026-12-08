@@ -12,5 +12,5 @@ create table public.protocolleren
 alter table public.protocolleren
 	owner to brp_gebeurtenissen_eigenaar;
 
-create index protocolleren_gebeurtenissen_id_request_id
+create index protocolleren_request_id
 	on public.protocolleren (request_id);
