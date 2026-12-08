@@ -41,7 +41,7 @@ create table public.gebeurtenissen
 (
 	gebeurtenis_id   uuid        not null,
 	abonnee_id       bigint      not null
-		constraint fk_gebeurtenissen_abonnee_id__id references public.abonnees on update restrict on delete cascade,
+		constraint fk_gebeurtenissen_abonnee_id references public.abonnees on update restrict on delete cascade,
 	gebeurtenis_type varchar(50) not null,
 	data             jsonb       not null,
 	sequence         bigint      not null
