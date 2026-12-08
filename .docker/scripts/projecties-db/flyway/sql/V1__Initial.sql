@@ -54,7 +54,7 @@ alter table public.gebeurtenissen
 	owner to brp_gebeurtenissen_eigenaar;
 create index gebeurtenissen_abonnee_id_timestamp on public.gebeurtenissen (abonnee_id, timestamp);
 
-create table protocolleren_gebeurtenissen
+create table public.protocolleren_gebeurtenissen
 (
 	request_id                  varchar(36)             not null,
 	request_datum               timestamp default now() not null,
@@ -65,8 +65,8 @@ create table protocolleren_gebeurtenissen
 	verwerkt                    boolean   default false
 );
 
-alter table protocolleren_gebeurtenissen
+alter table public.protocolleren_gebeurtenissen
 	owner to brp_gebeurtenissen_eigenaar;
 
-create index protocolleren_gebeurtenissen_idx_1
+create index public.protocolleren_gebeurtenissen_id_request_id
 	on protocolleren_gebeurtenissen (request_id);
