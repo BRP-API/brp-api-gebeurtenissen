@@ -113,7 +113,7 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
       Dan is 'request_gevraagde_rubrieken' in de protocollering van 'Jan' gelijk aan 'GXVH01, 010120, PAVP01'
 
   Regel: In de protocollering van gebeurtenistype "nl.brp.verhuisd.intergemeentelijk" wordt rubrieken "GXVH02, 010120, PAVP01" opgenomen
-    Dit wordt opgenomen in kolommen "request_zoek_rubrieken" en "request_gevraagde_rubrieken" van de protocollering.
+    Dit wordt opgenomen in kolommen "request_gevraagde_rubrieken" van de protocollering.
 
     Uitleg van de opgenomen rubrieken:
     - GXVH02: gebeurtenistype verhuisd.intergemeentelijk
@@ -125,7 +125,7 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
       Dan is 'request_gevraagde_rubrieken' in de protocollering van 'Jan' gelijk aan 'GXVH02, 010120, PAVP01'
 
   Regel: In de protocollering van gebeurtenistype "nl.brp.overleden" wordt rubrieken "GXOV01, 010120, 060810" opgenomen
-    Dit wordt opgenomen in kolommen "request_zoek_rubrieken" en "request_gevraagde_rubrieken" van de protocollering.
+    Dit wordt opgenomen in kolommen "request_gevraagde_rubrieken" van de protocollering.
 
     Uitleg van de opgenomen rubrieken:
     - GXOV01: gebeurtenistype overleden
