@@ -12,7 +12,7 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
   Er wordt geprotocolleerd dat een gebeurtenis van persoon is verstrekt aan een afnemer.
   Dit is het geval wanneer bij het vragen van gebeurtenissen door een abonnee daadwerkelijk gebeurtenissen zijn geleverd.
 
-  We schrijven de protocollering in de tabel "protocolleren_gebeurtenissen" in de projectie database.
+  We schrijven de protocollering in de tabel "protocolleren" in de projectie database.
 
   In de protocollering wordt het elementnummer voor het gebeurtenistype opgenomen plus het elementnummer voor elk meeverstrekt gegeven.
   De elementnummers worden opgenomen in kolom "request_gevraagde_rubrieken".

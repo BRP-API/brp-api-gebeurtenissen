@@ -1,4 +1,4 @@
-create table public.protocolleren_gebeurtenissen
+create table public.protocolleren
 (
 	request_id                  varchar(36)             not null,
 	request_datum               timestamp default now() not null,
@@ -9,8 +9,8 @@ create table public.protocolleren_gebeurtenissen
 	verwerkt                    boolean   default false
 );
 
-alter table public.protocolleren_gebeurtenissen
+alter table public.protocolleren
 	owner to brp_gebeurtenissen_eigenaar;
 
 create index protocolleren_gebeurtenissen_id_request_id
-	on public.protocolleren_gebeurtenissen (request_id);
+	on public.protocolleren (request_id);
