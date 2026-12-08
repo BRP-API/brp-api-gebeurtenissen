@@ -18,22 +18,22 @@ Functionaliteit: Gebeurtenis wanneer de persoonslijst van een persoon is afgevoe
   Regel: Als opschorting bijhouding is gevuld met reden Fout, dan heeft gebeurtenis 'persoonslijst-afgevoerd' plaatsgevonden
 
     Scenario: Persoonslijst wordt afgevoerd bij dubbelinschrijving
-      Gegeven 'Gemeente Amsterdam' heeft de persoonslijst voor 'Jan' met A-nummer 9000000001 en burgerservicenummer 000000012
-      En 'RNI' heeft de persoonslijst voor 'Jan' met A-nummer 9000000002 en burgerservicenummer 000000024
+      Gegeven 'Gemeente Amsterdam' heeft de persoonslijst voor 'Jan' met A-nummer 9000000001
+      En 'RNI' heeft de persoonslijst voor 'Jan' met A-nummer 9000000002
       Als de dubbelschrijving van 'Jan' wordt opgelost
-      * op de overbodig geworden persoonslijst met A-nummer 9000000002 heeft 'omschrijving reden opschorting bijhouding' de waarde 'F' gekregen
+      * de overbodig geworden persoonslijst met A-nummer 9000000002 wordt afgevoerd
       Dan is een 'persoonslijst-afgevoerd' gebeurtenis gepubliceerd
 
     Scenario: Onterecht opgevoerde persoonslijst wordt afgevoerd
-      Gegeven 'Gemeente Amsterdam' heeft de persoonslijst voor 'Jan' met A-nummer 9000000001 en burgerservicenummer 000000012
-      Als de persoonslijst wordt met A-nummer 9000000002 wordt afgevoerd
+      Gegeven de persoonslijst voor 'Jan'
+      Als de persoonslijst van 'Jan' wordt afgevoerd
       Dan is een 'persoonslijst-afgevoerd' gebeurtenis gepubliceerd
 
   Regel: Bij gebeurtenistype 'persoonslijst-afgevoerd' wordt het A-nummer van de persoon meegeleverd en de opschorting bijhouding
 
     Scenario: Onterecht opgevoerde persoonslijst wordt afgevoerd
-      Gegeven 'Gemeente Amsterdam' heeft de persoonslijst voor 'Jan' met A-nummer 9000000001 en burgerservicenummer 000000012
-      Als op '15-09-2026' de persoonslijst wordt met A-nummer 9000000002 wordt afgevoerd
+      Gegeven de persoonslijst voor 'Jan' met A-nummer 9000000001
+      Als op '15-09-2026' de persoonslijst van 'Jan' wordt afgevoerd
       Dan is een 'persoonslijst-afgevoerd' gebeurtenis gepubliceerd met de volgende data
       * A-nummer 9000000001
       * datum opschorting bijhouding '15-09-2026'
