@@ -21,3 +21,8 @@ components:
           nl.brp.verhuisd.intergemeentelijk: 'verhuisd-intergemeentelijk-v1.yaml#/components/schemas/VerhuisdIntergemeentelijk'
           nl.brp.verhuisd.naar-buitenland: 'verhuisd-naar-buitenland-v1.yaml#/components/schemas/VerhuisdNaarBuitenland'
           nl.brp.overleden: 'overleden-v1.yaml#/components/schemas/Overleden'
+          nl.brp.a-nummer-gewijzigd: 'a-nummer-gewijzigd-v1.yaml#/components/schemas/AnummerGewijzigd'
+          nl.brp.vorig-a-nummer: 'a-nummer-gewijzigd-v1.yaml#/components/schemas/AnummerGewijzigd'
+          nl.brp.volgend-a-nummer: 'volgend-a-nummer-v1.yaml#/components/schemas/VolgendAnummerGevuld'
+          nl.brp.burgerservicenummer-gewijzigd: 'burgerservicenummer-gewijzigd-v1.yaml#/components/schemas/BurgerservicenummerGewijzigd'
+          nl.brp.persoonslijst-afgevoerd: 'persoonslijst-afgevoerd-v1.yaml#/components/schemas/PersoonslijstAfgevoerd'
