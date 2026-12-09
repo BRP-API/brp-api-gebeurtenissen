@@ -143,7 +143,7 @@ Given(
 );
 
 Then(
-  'is de response een problemdetails met de melding dat de {parameterNaam} en {parameterNaam} verplicht zijn',
+  'is de response een problemdetails met status 400 en de melding dat de {parameterNaam} en {parameterNaam} verplicht zijn',
   function (parameterNaam: string, parameterNaam2: string) {
     this.expected = parameterVerplichtBadRequest(
       [parameterNaam, parameterNaam2],
@@ -153,14 +153,14 @@ Then(
 );
 
 Then(
-  'is de response een problemdetails met de melding dat de {parameterNaam} verplicht is',
+  'is de response een problemdetails met status 400 en de melding dat de {parameterNaam} verplicht is',
   function (parameterNaam: string) {
     this.expected = parameterVerplichtBadRequest([parameterNaam]);
   },
 );
 
 Then(
-  'is de response een problemdetails met de melding dat er geen {resourceNaam} bestaat voor de opgegeven {parameterNaam}',
+  'is de response een problemdetails met status 400 en de melding dat er geen {resourceNaam} bestaat voor de opgegeven {parameterNaam}',
   function (resourceNaam: string, parameterNaam: string) {
     this.expected = resourceBestaatNietBadRequest(
       resourceNaam,
@@ -171,7 +171,7 @@ Then(
 );
 
 Then(
-  'is de response een problemdetails met de melding dat de opgegeven {parameterNaam} ongeldig is',
+  'is de response een problemdetails met status 400 en de melding dat de opgegeven {parameterNaam} ongeldig is',
   function (parameterNaam: string) {
     logger.debug(
       `Parameter naam: ${parameterNaam}, is datum: ${parameterNaam.search(/datum/) >= 0}`,
@@ -187,7 +187,7 @@ Then(
 );
 
 Then(
-  'is de response een problemdetails met de melding dat de opgegeven {parameterNaam} in de toekomst ligt',
+  'is de response een problemdetails met status 400 en de melding dat de opgegeven {parameterNaam} in de toekomst ligt',
   function (parameterNaam: string) {
     this.expected = datumInToekomstBadRequest(
       parameterNaam,

@@ -11,13 +11,13 @@ Functionaliteit: Registreren van een adres in de BRP
 
     Scenario: Er is geen gemeentecode opgegeven bij het registreren van een adres
       Als een adres in een gemeente wordt geregistreerd in de BRP zonder het opgeven van de code van de gemeente
-      Dan is de response een problemdetails met de melding dat de 'gemeentecode' verplicht is
+      Dan is de response een problemdetails met status 400 en de melding dat de 'gemeentecode' verplicht is
 
   Regel: De opgegeven gemeentecode bestaat uit exact 4 cijfers
 
     Abstract Scenario: De opgegeven gemeentecode bestaat uit <gemeentecode omschrijving>
       Als een adres in een gemeente wordt geregistreerd in de BRP met een gemeentecode '<gemeentecode>'
-      Dan is de response een problemdetails met de melding dat de opgegeven 'gemeentecode' ongeldig is
+      Dan is de response een problemdetails met status 400 en de melding dat de opgegeven 'gemeentecode' ongeldig is
 
       Voorbeelden:
         | gemeentecode omschrijving | gemeentecode |
@@ -29,7 +29,7 @@ Functionaliteit: Registreren van een adres in de BRP
 
     Scenario: De opgegeven gemeentecode bestaat niet in de BRP
       Als een adres in een gemeente wordt geregistreerd in de BRP met een gemeentecode die niet bestaat
-      Dan is de response een problemdetails met de melding dat er geen 'gemeente' bestaat voor de opgegeven 'gemeentecode'
+      Dan is de response een problemdetails met status 400 en de melding dat er geen 'gemeente' bestaat voor de opgegeven 'gemeentecode'
 
   Regel: Een uniek adresseerbaar object identificatie wordt gegenereerd bij het registreren van een adres
     De gegenereerde adresseerbaar object identificatie is een string bestaande uit 16 cijfers waarbij
@@ -40,8 +40,8 @@ Functionaliteit: Registreren van een adres in de BRP
     Scenario: Een adres wordt geregistreerd voor de opgegeven gemeente
       Als het adres 'Burgemeester van der Dusselplein 1' in gemeente 'Hengelo' wordt geregistreerd in de BRP
       Dan is de response een AdresGeregistreerd response
-      En is het adres geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van 'Hengelo'
+      En is het adres 'Burgemeester van der Dusselplein 1' geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van 'Hengelo'
 
     Scenario: Een adres is geregistreerd voor de opgegeven gemeente
       Gegeven het adres 'Burgemeester van der Dusselplein 1' in gemeente 'Hengelo' is geregistreerd in de BRP
-      Dan is het adres geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van 'Hengelo'
+      Dan is het adres 'Burgemeester van der Dusselplein 1' geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van 'Hengelo'

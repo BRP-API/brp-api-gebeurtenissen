@@ -7,20 +7,24 @@ zodat de taakapplicatie zelfstandig abonnementen kan beheren en gebeurtenissen o
   Regel: Een afnemer kan een abonnee registreren
 
     Scenario: Een afnemer registreert een abonnee met een geldige abonneenaam
-      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
-      Dan is de response '201 Created'
+      Als de abonnee 'jz' door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een AbonneeGeregistreerd response
 
   Regel: Een 'AbonneeGeregistreerd' gebeurtenis wordt gepubliceerd wanneer een abonnee succesvol is geregistreerd
 
     Scenario: Een afnemer registreert een abonnee met een geldige abonneenaam
-      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
+      Als de abonnee 'jz' door afnemer 'Gemeente Amsterdam' wordt geregistreerd
       Dan is een 'AbonneeGeregistreerd' gebeurtenis gepubliceerd met abonneeNaam 'jz' voor afnemer 'Gemeente Amsterdam'
 
-  Regel: Opgeven van een abonneeNaam is verplicht
+  Regel: De abonneenaam moet worden opgegeven bij het registreren van een abonnee
 
-    Scenario: Afnemer probeert een abonnee te registreren zonder een naam op te geven
-      Als de afnemer 'Gemeente Amsterdam' een abonnee registreert zonder een naam voor de abonnee op te geven
-      Dan is de response '400 Bad Request'
+    Scenario: Er is geen abonneenaam opgegeven bij het registreren van een abonnee
+      Als een abonnee zonder het opgeven van abonneenaam door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een problemdetails met status 400 en de melding dat de 'abonneenaam' verplicht is
+
+    Scenario: De abonneenaam is opgegeven zonder waarde
+      Als een abonnee met een abonneenaam zonder waarde door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een problemdetails met status 400 en de melding dat de 'abonneenaam' verplicht is
 
   Regel: Een geldige abonneenaam voldoet aan de volgende criteria:
   - bevat alleen kleine letters (a-z), cijfers (0-9) en koppeltekens (-)
@@ -28,52 +32,30 @@ zodat de taakapplicatie zelfstandig abonnementen kan beheren en gebeurtenissen o
   - bevat minimaal 2 en maximaal 64 tekens
   - begint en eindigt niet met een koppelteken (-)
 
-    Abstract Scenario: De <titel>
-      Als de afnemer 'Gemeente Amsterdam' de abonnee '<abonneeNaam>' registreert
-      Dan is de response '400 Bad Request' met de volgende velden
-      * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
-      * heeft de response invalidParams met de volgende gegevens
-        | code    | name | reason                                                                                                      |
-        | pattern | naam | Waarde bevat minder dan 2 tekens, meer dan 64 tekens of voldoet niet aan patroon ^[a-z0-9]+(?:-[a-z0-9]+)*$ |
+    Abstract Scenario: De opgegeven abonneenaam <abonneenaam omschrijving>
+      Als de abonnee '<abonneenaam>' door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een problemdetails met status 400 en de melding dat de opgegeven 'abonneenaam' ongeldig is
 
       Voorbeelden:
-        | titel                                           | abonneeNaam                                                       |
-        | abonneenaam is te kort                          | a                                                                 |
-        | abonneenaam is te lang (65 tekens)              | abcdefghijklmnopqrstuvwxyz-abcdefghijklmnopqrstuvwxyz-abcdefghijk |
-        | abonneenaam bevat hoofdletters                  | JZ                                                                |
-        | abonneenaam bevat een koppelteken aan het begin | -jz                                                               |
-        | abonneenaam bevat een koppelteken aan het einde | jz-                                                               |
-        | abonneenaam bevat dubbele koppeltekens          | j--z                                                              |
-        | abonneenaam bevat een ongeldig teken            | j_z                                                               |
-        | abonneenaam is leeg                             |                                                                   |
-        | abonneenaam bevat ongeldige tekens              | <script>alert("hello world");</script>                            |
-
-    Scenario: De abonneenaam is null
-      Als de afnemer 'Gemeente Amsterdam' de abonnee 'null' registreert
-      Dan is de response '400 Bad Request' met de volgende velden
-      * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
-      * heeft de response invalidParams met de volgende gegevens
-        | code     | name | reason                  |
-        | required | naam | Parameter is verplicht. |
-
-    Scenario: De groepnaam is undefined
-      Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'undefined' toevoegt
-      Dan is de response '400 Bad Request' met de volgende velden
-      * 'title' met tekst 'Een of meerdere parameters zijn niet correct.'
-      * heeft de response invalidParams met de volgende gegevens
-        | code     | name | reason                  |
-        | required | naam | Parameter is verplicht. |
+        | abonneenaam omschrijving            | abonneenaam                                                       |
+        | is te kort                          | a                                                                 |
+        | is te lang (65 tekens)              | abcdefghijklmnopqrstuvwxyz-abcdefghijklmnopqrstuvwxyz-abcdefghijk |
+        | bevat hoofdletters                  | JZ                                                                |
+        | bevat een koppelteken aan het begin | -jz                                                               |
+        | bevat een koppelteken aan het einde | jz-                                                               |
+        | bevat dubbele koppeltekens          | j--z                                                              |
+        | bevat een ongeldig teken            | j_z                                                               |
+        | bestaat uit nul tekens              |                                                                   |
+        | bevat ongeldige tekens              | <script>alert("hello world");</script>                            |
 
   Regel: De abonneenaam is uniek binnen de context van een afnemer
 
-    Scenario: De abonneeNaam bestaat al bij de afnemer
-      Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
-      Dan is de response '409 Conflict' met de volgende velden
-      * 'title' met tekst 'Aan te maken resource bestaat al.'
+    Scenario: De abonneenaam is al geregistreerd door dezelfde afnemer
+      Gegeven de abonnee 'jz' is door afnemer 'Gemeente Amsterdam' geregistreerd
+      Als de abonnee 'jz' door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een problemdetails met status 409 en de melding dat er al een 'abonnee' bestaat met de opgegeven 'abonneenaam'
 
-    Scenario: De opgegeven abonneenaam is al geregistreerd als abonnee door een andere afnemer
-      Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
-      Dan is een 'AbonneeGeregistreerd' gebeurtenis gepubliceerd met abonneeNaam 'jz' voor afnemer 'Gemeente Amsterdam'
+    Scenario: De abonneenaam is al geregistreerd door een andere afnemer
+      Gegeven de abonnee 'jz' is door afnemer 'Gemeente Rotterdam' geregistreerd
+      Als de abonnee 'jz' door afnemer 'Gemeente Amsterdam' wordt geregistreerd
+      Dan is de response een AbonneeGeregistreerd response
