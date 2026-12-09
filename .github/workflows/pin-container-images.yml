@@ -1,0 +1,143 @@
+name: Pin container images
+
+# Pint de eigen container images in de compose-bestanden op de branch
+# 'development' op hun nieuwste <versie>-<tijdstempel> tag en biedt de
+# wijziging aan als pull request.
+#
+# Let op: GitHub start 'repository_dispatch' (en de knop voor
+# 'workflow_dispatch') altijd met de versie van deze workflow op de default
+# branch (main). Deze workflow moet dus ook op main staan; hij werkt zelf op
+# 'development'.
+
+on:
+  # Handmatig starten via het Actions-tabblad of 'gh workflow run'.
+  workflow_dispatch:
+  # Starten vanuit een workflow in een andere repo, nadat die een nieuw image
+  # heeft gepubliceerd:
+  #   gh api repos/BRP-API/brp-api-gebeurtenissen/dispatches \
+  #     -f event_type=container-image-gepubliceerd \
+  repository_dispatch:
+    types: [container-image-gepubliceerd]
+
+# Nooit twee runs tegelijk: ze zouden dezelfde PR-branch bijwerken.
+concurrency:
+  group: pin-container-images
+  cancel-in-progress: false
+
+# Standaard geen rechten; de job vraagt alleen wat hij nodig heeft.
+permissions: {}
+
+env:
+  BASE_BRANCH: development
+  # De images die deze repo gebruikt: '<image> <compose-bestand>' per regel.
+  # Elke run controleert alle images. Bewust geen filter op één image:
+  # create-pull-request bouwt de PR-branch opnieuw op vanaf development, dus
+  # een run voor alleen image B zou een openstaande wijziging voor image A
+  # weggooien. Ook komt er zo geen externe invoer (client_payload) in de run.
+  IMAGES: |
+    ghcr.io/brp-api/gebeurtenis-mutatie-service .docker/gebeurtenissen-mutatie-service.yml
+    ghcr.io/brp-api/brp-api-gebeurtenissen .docker/gebeurtenissen.yml
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # commit op de PR-branch
+      pull-requests: write  # PR aanmaken of bijwerken
+      packages: read        # images op ghcr.io lezen
+    steps:
+      # Security: alle actions zijn gepind op een volledige commit-SHA; de
+      # comment met de versie is voor de leesbaarheid.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BASE_BRANCH }}
+          # Security: het token niet in .git/config achterlaten.
+          persist-credentials: false
+
+      - name: Inloggen bij GHCR
+        env:
+          GH_ACTOR: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # skopeo leest image-informatie (labels, digest) rechtstreeks uit het
+        # register, zonder het image te downloaden en zonder Docker-daemon.
+        # Het staat standaard op de ubuntu-latest runner. Het script gebruikt
+        # 'skopeo inspect'; deze login geeft het daarvoor leesrechten op ghcr.io.
+        # Nu zijn de images publiek en werkt lezen ook zonder login, maar zo
+        # blijft de workflow werken als ze privé worden.
+        # Security: het token gaat via stdin (--password-stdin), zodat het niet
+        # als argument in de proceslijst of in logs verschijnt.
+        run: |
+          echo "${GH_TOKEN}" \
+            | skopeo login ghcr.io --username "${GH_ACTOR}" --password-stdin
+
+      - name: Images pinnen
+        id: pin
+        run: |
+          changes=""
+          failed=""
+          while read -r image file; do
+            [[ -z "${image}" ]] && continue
+            # Een fout bij één image blokkeert de andere niet: we onthouden
+            # hem en laten de job aan het eind falen (stap 'Fouten melden').
+            # De aanroep staat in een 'if', zodat bash -e niet stopt; met
+            # 'read < <(script)' zou de fout juist onopgemerkt verdwijnen.
+            if ! result="$(bash scripts/pin-container-image.sh "${image}" "${file}")"; then
+              echo "::error::Pinnen van ${image} mislukt, zie de melding hierboven."
+              failed+="${image} "
+              continue
+            fi
+            read -r _ old new <<< "${result}"
+            if [[ "${old}" != "${new}" ]]; then
+              changes+="| \`${image}\` | \`${old}\` | \`${new}\` |"$'\n'
+            fi
+          done <<< "${IMAGES}"
+
+          # GITHUB_OUTPUT is een bestand van GitHub: elke regel 'naam=waarde'
+          # wordt een output van deze stap (steps.pin.outputs.naam).
+          # - 'failed' is een gewone output van één regel.
+          # - 'changes' kan meerdere regels bevatten (één tabelrij per image).
+          #   Daarvoor gebruikt GitHub een heredoc-vorm: 'changes<<EOF', dan
+          #   de regels, dan 'EOF' op een eigen regel.
+          #   'changes' eindigt altijd op een newline (zie $'\n' hierboven),
+          #   dus 'EOF' komt op een eigen regel. 'printf %s' voegt, anders dan
+          #   echo, geen extra newline toe.
+          #
+          # De accolades { … } maken een command group: de redirect '>>' na de
+          # '}' geldt voor de output van alle opdrachten samen. Zo staat de
+          # bestandsnaam er maar één keer en wordt het bestand één keer
+          # geopend. Anders dan ( … ) start { … } geen subshell; de opdrachten
+          # draaien in dezelfde shell. '>>' voegt toe aan het bestand; '>'
+          # zou het overschrijven.
+          {
+            echo "failed=${failed}"
+            echo "changes<<EOF"
+            printf '%s' "${changes}"
+            echo "EOF"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Pull request aanmaken of bijwerken
+        if: steps.pin.outputs.changes != ''
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          base: ${{ env.BASE_BRANCH }}
+          # Vaste branch: een volgende run werkt dezelfde PR bij.
+          branch: chore/pin-container-images
+          delete-branch: true
+          add-paths: .docker/*.yml
+          commit-message: "chore(deps): pin container image versies"
+          title: "chore(deps): pin container image versies"
+          body: |
+            Automatisch aangemaakt door de workflow `${{ github.workflow }}` (run ${{ github.run_id }}).
+
+            | image | oud | nieuw |
+            |---|---|---|
+            ${{ steps.pin.outputs.changes }}
+
+      # Pas na de PR, zodat de images die wél lukten toch worden aangeboden.
+      - name: Fouten melden
+        if: steps.pin.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.pin.outputs.failed }}
+        run: |
+          echo "::error::Niet gepind: ${FAILED}"
+          exit 1
