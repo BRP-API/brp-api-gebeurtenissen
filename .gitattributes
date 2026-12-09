@@ -1,3 +1,6 @@
+# Scripts altijd met LF-regeleinden, anders faalt bash op Windows.
+*.sh text eol=lf
+
 # Altijd LF in de repo en in de checkout, ook op Windows. Shellscripts en SQL draaien in
 # Linux-containers (o.a. .docker/specs-runner/run.sh en docker-entrypoint-initdb.d); met CRLF
 # breken ze.

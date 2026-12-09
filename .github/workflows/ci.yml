@@ -3,8 +3,12 @@ name: Continuous Integration
 on:
   pull_request:
   push:
+    # Ook development: wijzigingen (zoals gepinde container images uit de
+    # workflow pin-container-images) worden daar eerst getest, voordat
+    # development naar main wordt gemerged.
     branches:
       - main
+      - development
     paths:
       - ".docker/**"
       - ".github/**"
