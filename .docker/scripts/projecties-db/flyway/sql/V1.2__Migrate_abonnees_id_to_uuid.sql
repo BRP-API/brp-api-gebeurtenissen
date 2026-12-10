@@ -16,7 +16,7 @@ CREATE TABLE public.groepen
 (
 	id         uuid        NOT NULL PRIMARY KEY,
 	abonnee_id uuid        NOT NULL
-		CONSTRAINT fk_groepen_abonnee_id__id
+		CONSTRAINT fk_groepen_abonnee_id
 			REFERENCES public.abonnees ON UPDATE RESTRICT ON DELETE CASCADE,
 	groep_naam varchar(64) NOT NULL,
 	CONSTRAINT abonnee_id_groep_naam_unique UNIQUE (abonnee_id, groep_naam)
@@ -26,7 +26,7 @@ CREATE TABLE public.abonnementen
 (
 	id       uuid       NOT NULL PRIMARY KEY,
 	groep_id uuid       NOT NULL
-		CONSTRAINT fk_abonnementen_groep_id__id
+		CONSTRAINT fk_abonnementen_groep_id
 			REFERENCES public.groepen ON UPDATE RESTRICT ON DELETE CASCADE,
 	bsn      varchar(9) NOT NULL,
 	sequence bigint     NOT NULL
@@ -40,7 +40,7 @@ CREATE TABLE public.gebeurtenissen
 (
 	gebeurtenis_id   uuid        NOT NULL,
 	abonnee_id       uuid        NOT NULL
-		CONSTRAINT fk_gebeurtenissen_abonnee_id__id
+		CONSTRAINT fk_gebeurtenissen_abonnee_id
 			REFERENCES public.abonnees ON UPDATE RESTRICT ON DELETE CASCADE,
 	gebeurtenis_type varchar(50) NOT NULL,
 	data             jsonb       NOT NULL,

@@ -1,16 +1,21 @@
-create table public.protocolleren
+CREATE TABLE public.protocollering_gebeurtenissen
 (
-	request_id                  varchar(36)             not null,
-	request_datum               timestamp default now() not null,
-	afnemer_code                integer                 not null,
-	pl_id                       bigint                  not null,
+	request_id                  character varying(36)                     NOT NULL,
+	request_datum               timestamp without time zone DEFAULT now() NOT NULL,
+	afnemer_code                integer                                   NOT NULL,
+	pl_id                       bigint                                    NOT NULL,
 	request_zoek_rubrieken      text,
 	request_gevraagde_rubrieken text,
-	verwerkt                    boolean   default false
-);
+	verwerkt                    boolean                     			  DEFAULT false
+)
+	PARTITION BY RANGE (request_datum);
 
-alter table public.protocolleren
-	owner to brp_gebeurtenissen_eigenaar;
 
-create index protocolleren_request_id
-	on public.protocolleren (request_id);
+ALTER TABLE public.protocollering_gebeurtenissen
+	OWNER TO brp_gebeurtenissen_eigenaar;
+
+
+CREATE SCHEMA tbl_partitions;
+
+
+ALTER SCHEMA tbl_partitions OWNER TO brp_gebeurtenissen_eigenaar;
