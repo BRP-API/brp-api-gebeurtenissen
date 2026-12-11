@@ -72,9 +72,12 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
       Gegeven abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft een gebeurtenis verstrekt gekregen van 'Jan'
       Dan is 'request_id' in de protocollering van 'Jan' gelijk aan de waarde in request header Request-ID van de vraag om gebeurtenissen
 
-  Regel: In de protocollering van een gebeurtenis wordt de afnemerID uit de claims van de afnemer opgenomen
-    De afnemerID uit de claims in het token dat gestuurd is bij het GET request om de gebeurtenissen te vragen
+  Regel: In de protocollering van een gebeurtenis wordt de afnemersindicatie van de afnemer opgenomen
+    De afnemerId uit de claims in het token dat gestuurd is bij het GET request om de gebeurtenissen te vragen
     wordt gevuld in kolom afnemer_code van de protocollering.
+
+    N.B. in de BRP-V inrichting worden op verschillende plekken verschillende termen (afnemersindicatie, afnemerId en afnemer_code) gebruikt voor hetzelfde ding.
+    Logisch ontwerp en autorisatie besluit: rubrieknummer 95.10 afnemersindicatie ==> JWT token claims.afnemerId ==> Database: kolom afnemer_code
 
     Scenario: Een gebeurtenis is verstrekt en de afnemerID wordt opgenomen in de protocollering
       Gegeven abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft een gebeurtenis verstrekt gekregen van 'Jan'
