@@ -54,6 +54,11 @@ components:
           nl.brp.verhuisd.intergemeentelijk: '#/components/schemas/VerhuisdIntergemeentelijk'
           nl.brp.verhuisd.naar-buitenland: '#/components/schemas/VerhuisdNaarBuitenland'
           nl.brp.overleden: '#/components/schemas/Overleden'
+          nl.brp.a-nummer-gewijzigd: '#/components/schemas/AnummerGewijzigd'
+          nl.brp.vorig-a-nummer: '#/components/schemas/AnummerGewijzigd'
+          nl.brp.volgend-a-nummer: '#/components/schemas/VolgendAnummerGevuld'
+          nl.brp.burgerservicenummer-gewijzigd: '#/components/schemas/BurgerservicenummerGewijzigd'
+          nl.brp.persoonslijst-afgevoerd: '#/components/schemas/PersoonslijstAfgevoerd'
     Anummer:
       type: string
       title: A-nummer
@@ -164,6 +169,133 @@ components:
           properties:
             data:
               $ref: '#/components/schemas/OverledenData'
+    VorigAnummer:
+      type: string
+      title: Vorig A-nummer
+      description: |
+        Het administratienummer, bedoeld in artikel 4.9 van de Wet BRP.
+        - Groep: Identificatienummers (01)
+        - Element: A-nummer (20.10)
+      pattern: ^(?!.*([0-9])\\1)[1-9][0-9]{9}$
+    AnummerGewijzigdPersoonData:
+      allOf:
+        - $ref: '#/components/schemas/AnummerIdentificatieNummers'
+        - type: object
+          properties:
+            e2010:
+              $ref: '#/components/schemas/VorigAnummer'
+          required:
+            - e0110
+            - e2010
+    AnummerGewijzigdData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/AnummerGewijzigdPersoonData'
+      required:
+        - c01
+    AnummerGewijzigd:
+      allOf:
+        - $ref: '#/components/schemas/Gebeurtenis'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/AnummerGewijzigdData'
+    VolgendAnummer:
+      type: string
+      title: Volgend A-nummer
+      description: |
+        Het administratienummer, bedoeld in artikel 4.9 van de Wet BRP.
+        - Groep: Identificatienummers (01)
+        - Element: A-nummer (20.20)
+      pattern: ^(?!.*([0-9])\\1)[1-9][0-9]{9}$
+    VolgendAnummerPersoonData:
+      allOf:
+        - $ref: '#/components/schemas/AnummerIdentificatieNummers'
+        - type: object
+          properties:
+            e2020:
+              $ref: '#/components/schemas/VolgendAnummer'
+          required:
+            - e0110
+            - e2020
+    VolgendAnummerData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/VolgendAnummerPersoonData'
+      required:
+        - c01
+    VolgendAnummerGevuld:
+      allOf:
+        - $ref: '#/components/schemas/Gebeurtenis'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/VolgendAnummerData'
+    Burgerservicenummer:
+      type: string
+      title: Burgerservicenummer
+      description: |
+        Het burgerservicenummer, bedoeld in artikel 1.1 van de Wet algemene bepalingen burgerservicenummer.
+      pattern: ^[0-9]{9}$
+    BurgerservicenummerGewijzigdPersoonData:
+      allOf:
+        - $ref: '#/components/schemas/AnummerIdentificatieNummers'
+        - type: object
+          properties:
+            e0120:
+              $ref: '#/components/schemas/Burgerservicenummer'
+          required:
+            - e0110
+            - e0120
+    BurgerservicenummerGewijzigdData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/BurgerservicenummerGewijzigdPersoonData'
+      required:
+        - c01
+    BurgerservicenummerGewijzigd:
+      allOf:
+        - $ref: '#/components/schemas/Gebeurtenis'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/BurgerservicenummerGewijzigdData'
+    OpschortingBijhoudingData:
+      type: object
+      properties:
+        e6710:
+          $ref: '#/components/schemas/Datum'
+          description: Datum opschorting bijhouding
+      required:
+        - e6710
+    PersoonslijstAfgevoerdData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/AnummerIdentificatieNummers'
+        c07:
+          $ref: '#/components/schemas/OpschortingBijhoudingData'
+      required:
+        - c01
+        - c07
+    PersoonslijstAfgevoerd:
+      allOf:
+        - $ref: '#/components/schemas/Gebeurtenis'
+        - type: object
+          required:
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/PersoonslijstAfgevoerdData'
     typedef:
       description: |
         Describes the type of event related to the originating occurrence.

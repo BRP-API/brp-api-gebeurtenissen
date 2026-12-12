@@ -1,0 +1,34 @@
+openapi: 3.1.2
+info: 
+  title: A-nummer gewijzigd gebeurtenis specificatie
+  version: 1.0.0
+components:
+  schemas:
+    AnummerGewijzigd:
+      allOf: 
+        - $ref: 'gebeurtenis-v1.yaml#/components/schemas/Gebeurtenis'
+        - type: object
+          required: 
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/AnummerGewijzigdData'
+
+    AnummerGewijzigdData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/AnummerGewijzigdPersoonData'
+      required: 
+        - c01
+
+    AnummerGewijzigdPersoonData:
+      allOf:
+        - $ref: '../identificatienummers/Anummer-v1.yaml#/components/schemas/AnummerIdentificatieNummers'
+        - type: object
+          properties:
+            e2010: 
+              $ref: '../identificatienummers/Anummer-v1.yaml#/components/schemas/VorigAnummer'
+          required: 
+            - e0110
+            - e2010

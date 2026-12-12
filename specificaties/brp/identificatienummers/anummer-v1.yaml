@@ -13,6 +13,24 @@ components:
         - Element: A-nummer (01.10)
       pattern: ^(?!.*([0-9])\1)[1-9][0-9]{9}$
 
+    VorigAnummer:
+      type: string
+      title: Vorig A-nummer
+      description: |
+        Het administratienummer, bedoeld in artikel 4.9 van de Wet BRP.
+        - Groep: Identificatienummers (01)
+        - Element: A-nummer (20.10)
+      pattern: ^(?!.*([0-9])\\1)[1-9][0-9]{9}$
+
+    VolgendAnummer:
+      type: string
+      title: Volgend A-nummer
+      description: |
+        Het administratienummer, bedoeld in artikel 4.9 van de Wet BRP.
+        - Groep: Identificatienummers (01)
+        - Element: A-nummer (20.20)
+      pattern: ^(?!.*([0-9])\\1)[1-9][0-9]{9}$
+
     AnummerIdentificatieNummers:
       type: object
       description: |
