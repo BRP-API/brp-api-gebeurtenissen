@@ -20,6 +20,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
 
   Regel: Wanneer een persoon naar het buitenland is verhuisd, dan heeft een gebeurtenis 'verhuisd.naar-buitenland' plaatsgevonden
 
+    @vertrek-naar-buitenland-01
     Scenario: Aangifte van vertrek naar het buitenland
       Gegeven het adres buitenland 'Chemin_du_Calvaire_19_Lausanne'
       * met adresregel 1 'Chemin de Calvaire 19'
@@ -32,6 +33,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
 
   Regel: Wanneer een persoon naar het buitenland is verhuisd maar nog geen definitief woonadres heeft, dan heeft een gebeurtenis 'verhuisd.naar-buitenland' plaatsgevonden.
 
+    @vertrek-naar-buitenland-02
     Scenario: Aangifte van vertrek naar het buitenland en alleen het land is bekend
       Gegeven het adres buitenland 'Adres_in_Zwitserland'
       * zonder adresregels
@@ -40,6 +42,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
       * verblijft vanaf '1-9-2026' op 'Adres_in_Zwitserland'
       Dan is een 'verhuisd.naar-buitenland' gebeurtenis gepubliceerd
 
+    @vertrek-naar-buitenland-03
     Scenario: Aangifte van vertrek naar het buitenland en alleen het land en de plaats zijn bekend
       Gegeven het adres buitenland 'Adres_in_Lausanne'
       * met adresregel 2 'Lausanne'
@@ -50,6 +53,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
 
   Regel: Wanneer een persoon naar een Caribisch deel van het Koninkrijk is verhuisd, dan heeft een gebeurtenis 'verhuisd.naar-buitenland' plaatsgevonden.
 
+    @vertrek-naar-buitenland-04
     Scenario: Aangifte van vertrek naar een eiland dat onderdeel is van het Caribisch deel van het Koninkrijk
       Gegeven het adres buitenland 'KayaGrandi_12_Kralendijk'
       * met adresregel 1 'Kaya Grandi 12'
@@ -62,6 +66,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
   Regel: Bij gebeurtenistype 'verhuisd.naar-buitenland' wordt het A-nummer van de persoon meegeleverd plus de datum aanvang van het betreffende verblijf
   De datum aanvang waar hier op gedoeld wordt is de datum aanvang verblijf buitenland.
 
+    @vertrek-naar-buitenland-01 @vertrek-naar-buitenland-07
     Scenario: Aangifte van vertrek naar het buitenland
       Gegeven het adres buitenland 'Chemin_du_Calvaire_19_Lausanne'
       * met adresregel 1 'Chemin de Calvaire 19'
@@ -78,6 +83,8 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
     Wanneer een persoon ambtshalve wordt uitgeschreven is de verblijfplaats van de persoon niet bekend.
     In dit geval krijgt bij de nieuwe verblijfplaats het land adres buitenland de standaardwaarde 0000 (Onbekend).
 
+    # Niet duidelijk is of er in dit geval helemaal geen gebeurtenis wordt gepubliceerd of een andere.
+    @vertrek-naar-buitenland-05
     Scenario: Ambtshalve uitschrijving door registratie van een onbekend adres
       Als de aangifte van vertrek naar het buitenland van 'Jan' is verwerkt
       * verblijft vanaf '1-9-2026' in een onbekend land
@@ -89,6 +96,8 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
 
   In dit geval is de persoonslijst opgeschort met reden Ministerieel besluit (M).
 
+    # Niet duidelijk is of er in dit geval helemaal geen gebeurtenis wordt gepubliceerd of een andere.
+    @vertrek-naar-buitenland-06
     Scenario: Emigratie Ministerieel Besluit
       Als een Ministerieel Besluit voor 'Jan' is verwerkt
       * verblijft vanaf '1-9-2026' in een onbekend land

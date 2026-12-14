@@ -12,7 +12,7 @@ Functionaliteit: Gepubliceerde gebeurtenis bij een verhuizing
     * bevat de 'data' de adres_id van het nieuwe adres
     * bevat de 'data' in categorie 'verblijfplaats' element 'datum aanvang adreshouding (10.30)' met waarde '1-9-2025'
 
-  @to-do @skip-verify
+  @to-do @skip-verify @vertrek-naar-buitenland-01 @vertrek-naar-buitenland-07
   Scenario: Verhuizing van Nederland naar het buitenland aangegeven
     Gegeven de verwerkte aangifte van geboorte van 'Jan'
     * verblijft vanaf '14-4-2020' op een adres in 'Amsterdam'
@@ -22,6 +22,8 @@ Functionaliteit: Gepubliceerde gebeurtenis bij een verhuizing
     * bevat de 'data' de pl_id van 'Jan'
     * bevat de 'data' in categorie 'verblijfplaats' element 'datum aanvang adres buitenland (13.20)' met waarde '1-9-2025'
     * bevat de 'data' in categorie 'verblijfplaats' het nieuwe adres in het buitenland
+  # Hier wordt gezegd dat een gepubliceerde 'verhuisd naar buitenland' gebeurtenis het adres in het buitenland moet bevatten
+  # En hier wordt 'verhuisd.emigratie' als naam gebruikt. Welke is nu correct?
 
   @to-do @skip-verify
   Scenario: Verhuizing van het buitenland naar Nederland aangegeven door persoon die eerder ingezetene is geweest

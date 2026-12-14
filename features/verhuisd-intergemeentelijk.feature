@@ -13,6 +13,7 @@ Functionaliteit: Gepubliceerde gebeurtenis 'verhuisd.intergemeentelijk' bij een 
 
   Regel: Wanneer aangifte van adreswijziging is gedaan in een andere Nederlandse gemeente dan waar persoon verblijft, heeft de gebeurtenis 'verhuisd.intergemeentelijk' plaatsgevonden
 
+    @adreswijziging-01
     Scenario: Aangifte van adreswijziging naar een andere gemeente in Nederland
       Gegeven de persoon 'Jan'
       * verblijft vanaf '14-4-2020' op het adres 'Burgemeester_Van_Der_Dussenplein_1_Hengelo'
