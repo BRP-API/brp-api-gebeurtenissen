@@ -8,7 +8,7 @@ CREATE TABLE public.protocollering_gebeurtenissen
 	request_gevraagde_rubrieken text,
 	verwerkt                    boolean                     			  DEFAULT false
 )
-	PARTITION BY RANGE (request_datum);
+PARTITION BY RANGE (request_datum);
 
 
 ALTER TABLE public.protocollering_gebeurtenissen
