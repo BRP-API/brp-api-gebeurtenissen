@@ -15,7 +15,7 @@ Then('is de response een AdresGeregistreerd response', function () {
 });
 
 Then(
-  'is het adres geregisteerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van {string}',
+  'is het adres geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van {string}',
   async function (gemeente: string) {
     const gemeentecode = gemeenteCodeMap[gemeente] || gemeente;
     const statement = createSelectStatement(

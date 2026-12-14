@@ -12,10 +12,18 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
   Er wordt geprotocolleerd dat een gebeurtenis van persoon is verstrekt aan een afnemer.
   Dit is het geval wanneer bij het vragen van gebeurtenissen door een abonnee daadwerkelijk gebeurtenissen zijn geleverd.
 
-  We schrijven de protocollering in de tabel "haalcentraal_gebeurtenissen" in de haalcentraal database.
+  We schrijven de protocollering in de tabel "protocollering_gebeurtenissen" in de projectie database.
 
   In de protocollering wordt het elementnummer voor het gebeurtenistype opgenomen plus het elementnummer voor elk meeverstrekt gegeven.
   De elementnummers worden opgenomen in kolom "request_gevraagde_rubrieken".
+
+  Achtergrond:
+    Gegeven de persoon 'Jan' is geregistreerd in de BRP
+    En de persoon 'Piet' is geregistreerd in de BRP
+    En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
+    En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+    En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'szw' geregistreerd
+    En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'client'
 
   Regel: Als een afnemer een gebeurtenis verstrekt krijgt, dan wordt dit geprotocolleerd
     

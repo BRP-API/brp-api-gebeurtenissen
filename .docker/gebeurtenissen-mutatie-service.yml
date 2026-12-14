@@ -1,6 +1,6 @@
 services:
   mutatie-service:
-    image: ghcr.io/brp-api/gebeurtenis-mutatie-service:latest
+    image: ghcr.io/brp-api/gebeurtenis-mutatie-service:0.0.1-20261126080542
     container_name: mutatie-service
     depends_on:
       axon-server:
