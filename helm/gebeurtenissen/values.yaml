@@ -78,6 +78,8 @@ affinity: { }
 # die vervolgens aan de environment van de container wordt gekoppeld.
 config:
   AXON_AXONSERVER_SERVERS: "axon"
+  NL_RVIG_BRPAPI_ABONNEMENTEN_BEVRAGEN_MIN: 1
+  NL_RVIG_BRPAPI_ABONNEMENTEN_BEVRAGEN_MAX: 100
   NL_RVIG_BRPAPI_GEBEURTENISSEN_BEVRAGEN_MIN: 1
   NL_RVIG_BRPAPI_GEBEURTENISSEN_BEVRAGEN_MAX: 100
   SPRING_DATASOURCE_URL: "jdbc:postgresql://brpv-db:5432/rvig_haalcentraal_testdata"
