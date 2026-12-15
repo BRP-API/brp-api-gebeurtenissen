@@ -1,7 +1,5 @@
-import {AfterAll, BeforeAll, Then} from '@cucumber/cucumber';
+import {Then} from '@cucumber/cucumber';
 import {expect} from 'chai';
-import {PostgresqlManager} from './support/postgresql-manager.js';
-import {poolConfig, poolConfigProjectie} from './support/postgresql-config.js';
 import {selectProtocolleringBy} from './support/repository.js';
 import {AfnemerFactory} from './support/afnemer-factory.js';
 import {defineParameterType} from '@cucumber/cucumber';
