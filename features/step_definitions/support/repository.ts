@@ -19,6 +19,7 @@ import {
   createLo3PersoonUpdateStatement,
   selectAllFromTableForPlid,
 } from './sql-statements-factory.js';
+import {poolConfig, poolConfigProjectie} from './postgresql-config.js';
 
 export async function createAdres(adres: Adres): Promise<Adres> {
   const statement = createLo3AdresInsertStatement(adres);
@@ -141,6 +142,9 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
 export async function selectProtocolleringBy(
   plId: bigint,
 ): Promise<Protocollering[]> {
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfigProjectie);
+
   const statement = selectAllFromTableForPlid(
     'protocollering_gebeurtenissen',
     plId,
@@ -167,6 +171,9 @@ export async function selectProtocolleringBy(
     }
     protocolleringen.push(protocollering);
   });
+
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfig);
 
   return protocolleringen;
 }

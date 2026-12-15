@@ -24,11 +24,6 @@ defineParameterType({
   },
 });
 
-BeforeAll(async () => {
-  await PostgresqlManager.getInstance().close();
-  PostgresqlManager.setup(poolConfigProjectie);
-});
-
 Then(
   'is geprotocolleerd dat {aantal} gebeurtenis(sen) van {string} is/zijn verstrekt aan afnemer {string}',
   async function (
@@ -113,8 +108,3 @@ Then(
     );
   },
 );
-
-AfterAll(async () => {
-  await PostgresqlManager.getInstance().close();
-  PostgresqlManager.setup(poolConfig);
-});
