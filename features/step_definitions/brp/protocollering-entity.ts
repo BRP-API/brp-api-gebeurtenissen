@@ -3,8 +3,8 @@ export class Protocollering {
   afnemer_code: number;
   pl_id: bigint;
   request_datum: number;
-  request_zoek_rubrieken: string;
-  request_gevraagde_rubrieken: string;
+  request_zoek_rubrieken?: string;
+  request_gevraagde_rubrieken?: string;
   verwerkt: boolean;
 
   constructor(
@@ -12,9 +12,9 @@ export class Protocollering {
     afnemerCode: number,
     plId: bigint,
     requestDatum: number,
-    requestZoekRubrieken: string,
-    requestGevraagdeRubrieken: string,
     verwerkt: boolean,
+    requestZoekRubrieken?: string,
+    requestGevraagdeRubrieken?: string,
   ) {
     this.request_id = requestId;
     this.afnemer_code = afnemerCode;

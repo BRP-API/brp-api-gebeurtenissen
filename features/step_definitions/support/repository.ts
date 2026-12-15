@@ -155,9 +155,9 @@ export async function selectProtocolleringBy(
       row.get('afnemer_code'),
       row.get('pl_id'),
       row.get('request_datum'),
-      row.get('afnemer_code'),
-      row.get('afnemer_code'),
       row.get('verwerkt'),
+      row.get('request_zoek_rubrieken'),
+      row.get('request_gevraagde_rubrieken'),
     );
 
     for (const key of protocollering.getPropertyNames()) {
