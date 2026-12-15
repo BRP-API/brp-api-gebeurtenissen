@@ -202,28 +202,25 @@ When(
 );
 
 When(
-  'een persoon wordt geregistreerd in de BRP met een verblijfdatum in ongeldig formaat',
-  async function () {
+  'de persoon {string} die verblijft op het adres {string} wordt geregistreerd in de BRP met een verblijfdatum in ongeldig formaat',
+  async function (persoonAanduiding: string, adresAanduiding: string) {
     const response = await registreerPersoon(
       this.context,
-      'Jan',
+      persoonAanduiding,
       '01-01-2025',
-      '1234567890123456',
+      this.context.adressen[adresAanduiding].verblijf_plaats_ident_code,
     );
 
     this.result = response.body;
   },
 );
 
-// Registreert eerst zelf een adres: de mutatie-service geeft anders ook de fout dat het adres niet bestaat.
 When(
-  'een persoon wordt geregistreerd in de BRP met een verblijfdatum dat in de toekomst ligt',
-  async function () {
-    const adresAanduiding = 'adres voor persoon met verblijfdatum in de toekomst';
-    await registreerAdres(this.context, adresAanduiding, 'Hengelo');
+  'de persoon {string} die verblijft op het adres {string} wordt geregistreerd in de BRP met een verblijfdatum dat in de toekomst ligt',
+  async function (persoonAanduiding: string, adresAanduiding: string) {
     const response = await registreerPersoon(
       this.context,
-      'Jan',
+      persoonAanduiding,
       '2099-01-01',
       this.context.adressen[adresAanduiding].verblijf_plaats_ident_code,
     );

@@ -15,14 +15,17 @@ Then('is de response een AdresGeregistreerd response', function () {
 });
 
 Then(
-  'is het adres {string} geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van {string}',
-  async function (adresAanduiding: string, gemeente: string) {
+  'is het adres geregistreerd in de BRP met een unieke adresseerbaar object identificatie en de gemeentecode van {string}',
+  async function (gemeente: string) {
     const gemeentecode = gemeenteCodeMap[gemeente] || gemeente;
-    const adres = this.context.adressen[adresAanduiding];
     const statement = createSelectStatement(
       'lo3_adres',
       ['adres_id', 'verblijf_plaats_ident_code', 'gemeente_code'],
-      [adres.adres_id, adres.verblijf_plaats_ident_code, gemeentecode],
+      [
+        this.result.adresId,
+        this.result.adresseerbaarObjectIdentificatie,
+        gemeentecode,
+      ],
     );
 
     const result = await PostgresqlManager.getInstance().execute(statement);
@@ -33,9 +36,9 @@ Then(
       result: actual,
     });
 
-    expect(Number(actual.adres_id)).to.equal(adres.adres_id);
+    expect(Number(actual.adres_id)).to.equal(this.result.adresId);
     expect(actual.verblijf_plaats_ident_code).to.equal(
-      adres.verblijf_plaats_ident_code,
+      this.result.adresseerbaarObjectIdentificatie,
     );
     expect(actual.gemeente_code).to.equal(Number(gemeentecode));
   },
