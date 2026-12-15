@@ -3,6 +3,7 @@ import {Afnemer} from '../brp/afnemer-entity.js';
 import {Persoon} from '../brp/persoon-entity.js';
 //import {logger} from './logger.js';
 import {PostgresqlManager} from './postgresql-manager.js';
+import {Protocollering} from '../brp/protocollering-entity.js';
 import {
   createLo3AdresInsertStatement,
   createLo3AdresUpdateStatement,
@@ -16,6 +17,7 @@ import {
   createLo3PersoonDeleteStatements,
   createLo3PersoonLijstUpdateStatement,
   createLo3PersoonUpdateStatement,
+  selectAllFromTableForPlid,
 } from './sql-statements-factory.js';
 
 export async function createAdres(adres: Adres): Promise<Adres> {
@@ -134,4 +136,37 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
   for (const statement of statements) {
     await PostgresqlManager.getInstance().execute(statement);
   }
+}
+
+export async function selectProtocolleringBy(
+  plId: bigint,
+): Promise<Protocollering[]> {
+  const statement = selectAllFromTableForPlid(
+    'protocollering_gebeurtenissen',
+    plId,
+  );
+  const protocolleringen: Protocollering[] = [];
+
+  const result = await PostgresqlManager.getInstance().listExecute(statement);
+
+  result.forEach(row => {
+    const protocollering = new Protocollering(
+      row.get('request_id'),
+      row.get('afnemer_code'),
+      row.get('pl_id'),
+      row.get('request_datum'),
+      row.get('afnemer_code'),
+      row.get('afnemer_code'),
+      row.get('verwerkt'),
+    );
+
+    for (const key of protocollering.getPropertyNames()) {
+      if (!protocollering[key as keyof Protocollering] && row.has(key)) {
+        (protocollering as any)[key] = row.get(key);
+      }
+    }
+    protocolleringen.push(protocollering);
+  });
+
+  return protocolleringen;
 }
