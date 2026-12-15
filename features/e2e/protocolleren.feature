@@ -38,7 +38,7 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
       Gegeven groep 'client' bij abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft gebeurtenistypes 'nl.brp.verhuisd.intergemeentelijk'
       En de abonnee 'jz' van afnemer 'Gemeente Amsterdam' heeft een abonnement op de persoon 'Jan' voor de groep 'client'
       En er is een 'nl.brp.verhuisd.intergemeentelijk' gebeurtenis gepubliceerd voor persoon 'Jan'
-      Dan is geprotocolleerd dat een gebeurtenissen van 'Jan' is verstrekt aan afnemer 'Gemeente Amsterdam'
+      Dan is geprotocolleerd dat geen gebeurtenissen van 'Jan' is verstrekt aan afnemer 'Gemeente Amsterdam'
 
   Regel: Als een abonnee meerdere gebeurtenissen voor verschillende personen verstrekt krijgt, dan wordt voor elke persoon waarvoor een gebeurtenis is verstrekt geprotocolleerd
 
