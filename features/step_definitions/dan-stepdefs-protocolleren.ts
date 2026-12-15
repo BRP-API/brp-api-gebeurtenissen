@@ -15,12 +15,13 @@ BeforeAll(() => {
 });
 
 Then(
-  'is geprotocolleerd dat {string} gebeurtenis(en) van {string} is verstrekt aan afnemer {string}',
+  'is geprotocolleerd dat {string} gebeurtenissen van {string} is verstrekt aan afnemer {string}',
   async function (
     totaal: string,
     persoonAanduiding: string,
     afnemerAanduiding: string,
   ) {
+    this.expected = null;
     const plId = this.context.personen[persoonAanduiding].pl_id;
     const afnemer = await AfnemerFactory.create(
       this.context,
