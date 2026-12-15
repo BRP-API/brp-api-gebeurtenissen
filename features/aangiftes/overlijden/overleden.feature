@@ -21,7 +21,6 @@ Functionaliteit: overleden gebeurtenis
 
   Regel: Bij een aangifte van overlijden in het buitenland wordt ook een 'overleden' gebeurtenis gepubliceerd
     Het overlijden is in het buitenland als bij de aangifte een land is opgegeven.
-    Deze regel moet nog worden besproken door het BRP-API team en het classificatie-service team.
 
     @overlijden-02
     Scenario: Aangifte van overlijden in het buitenland
