@@ -78,8 +78,9 @@ Bij een aangifte van een verhuizing naar een andere gemeente heeft een 'verhuisd
       Dan is er geen 'verhuisd.intergemeentelijk' gebeurtenis gepubliceerd voor 'Jan'
 
   Regel: Wanneer bij aangifte van een adreswijziging geen (correct) BAG adresseerbaar object is geregistreerd, is er geen gebeurtenis 'verhuisd.intergemeentelijk'
-    # Dit zijn naar mijn mening fout situaties in de bron. Bij het specificeren van de persoon geregistreerd gebeurtenis is gezegd dat wat er in de bron staat
-    # en dat door de classificatie service gepubliceerd ook moet worden opgeslagen in de event store. Waarom is hiervoor een uitzondering gemaakt?
+    # Dit zijn naar mijn mening fout situaties in de bron. Bij het specificeren van de persoon geregistreerd gebeurtenis is gezegd dat wat er in de bron staat de waarheid is
+    # en als de classificatie service hiervoor een gebeurtenis publiceert, dan moet de gebeurtenis worden opgeslagen in de event store. Waarom is hiervoor een uitzondering gemaakt?
+    # En wat moet er gebeuren als er een ongeldig verhuisdatum (ongelijk aan 8 cijfers of 30 februari) in de gebeurtenis staat?
 
     # Niet duidelijk is of er in dit geval helemaal geen gebeurtenis wordt gepubliceerd of een andere.
     # Kan dit wel voorkomen? Want in de publiceren API is gespecificeerd dat bij het publiceren van een 'verhuisd intergemeentelijk' gebeurtenis altijd een geldig adresseerbaar object identificatie moet worden opgegeven

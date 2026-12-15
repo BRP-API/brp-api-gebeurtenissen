@@ -97,6 +97,7 @@ Functionaliteit: Gebeurtenis 'verhuisd.naar-buitenland'
   In dit geval is de persoonslijst opgeschort met reden Ministerieel besluit (M).
 
     # Niet duidelijk is of er in dit geval helemaal geen gebeurtenis wordt gepubliceerd of een andere.
+    # Als er wel een (verhuisd naar buitenland) gebeurtenis wordt gepubliceerd en het staat in de bron, dan gewoon accepteren?
     @vertrek-naar-buitenland-06
     Scenario: Emigratie Ministerieel Besluit
       Als een Ministerieel Besluit voor 'Jan' is verwerkt
