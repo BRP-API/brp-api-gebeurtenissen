@@ -1,6 +1,9 @@
 import {Then} from '@cucumber/cucumber';
 import {expect} from 'chai';
-import {selectProtocolleringBy} from './support/repository.js';
+import {
+  selectProtocolleringByPlId,
+  selectProtocolleringByPlIDAndAfnemerCode,
+} from './support/repository.js';
 import {AfnemerFactory} from './support/afnemer-factory.js';
 import {defineParameterType} from '@cucumber/cucumber';
 import {xRequestId} from './support/oauth-helpers.js';
@@ -35,7 +38,10 @@ Then(
       this.context,
       afnemerAanduiding,
     );
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlIDAndAfnemerCode(
+      plId,
+      Number(afnemer.afnemerId),
+    );
 
     expect(protocolleringen.length).to.equal(aantal);
     expect(protocolleringen[0].getValue('afnemer_code') === afnemer.afnemerId);
@@ -47,7 +53,7 @@ Then(
   async function (persoonAanduiding: string) {
     this.expected = null;
     const plId = this.context.personen[persoonAanduiding].pl_id;
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlId(plId);
 
     expect(protocolleringen[0].getValue('request_id') === xRequestId());
   },
@@ -62,7 +68,10 @@ Then(
       this.context,
       afnemerAanduiding,
     );
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlIDAndAfnemerCode(
+      plId,
+      Number(afnemer.afnemerId),
+    );
 
     expect(
       protocolleringen[0].getValue('afnemer_code').toString() ===
@@ -76,7 +85,7 @@ Then(
   async function (persoonAanduiding: string) {
     this.expected = null;
     const plId = this.context.personen[persoonAanduiding].pl_id;
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlId(plId);
 
     expect(protocolleringen[0].getValue('pl_id') === plId);
   },
@@ -87,7 +96,7 @@ Then(
   async function (persoonAanduiding: string) {
     this.expected = null;
     const plId = this.context.personen[persoonAanduiding].pl_id;
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlId(plId);
 
     expect(protocolleringen[0].getValue('verwerkt')).to.equal(false);
   },
@@ -98,10 +107,10 @@ Then(
   async function (persoonAanduiding: string, rubriekWaarde: string) {
     this.expected = null;
     const plId = this.context.personen[persoonAanduiding].pl_id;
-    const protocolleringen = await selectProtocolleringBy(plId);
+    const protocolleringen = await selectProtocolleringByPlId(plId);
 
     expect(
-      protocolleringen[0].getValue('request_gevraagde_rubrieken') ===
+      protocolleringen[0].getValue('request_gevraagde_rubrieken').toString() ===
         rubriekWaarde,
     );
   },

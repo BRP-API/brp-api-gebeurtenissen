@@ -299,3 +299,14 @@ export function selectAllFromTableForPlid(
                          WHERE pl_id = $1`;
   return new SqlStatement(statementText, [plid]);
 }
+
+export function selectAllFromTableForPlIdAndAfnemerCode(
+  table: string,
+  plid: bigint,
+  afnemerCode: number,
+): SqlStatement {
+  const statementText = `SELECT *
+                         FROM public.${table}
+                         WHERE pl_id = $1 AND afnemer_code = $2`;
+  return new SqlStatement(statementText, [plid, afnemerCode]);
+}

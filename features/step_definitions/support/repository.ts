@@ -18,6 +18,7 @@ import {
   createLo3PersoonLijstUpdateStatement,
   createLo3PersoonUpdateStatement,
   selectAllFromTableForPlid,
+  selectAllFromTableForPlIdAndAfnemerCode,
 } from './sql-statements-factory.js';
 import {poolConfig, poolConfigProjectie} from './postgresql-config.js';
 
@@ -139,11 +140,10 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
   }
 }
 
-export async function selectProtocolleringBy(
+export async function selectProtocolleringByPlId(
   plId: bigint,
 ): Promise<Protocollering[]> {
-  await PostgresqlManager.getInstance().close();
-  PostgresqlManager.setup(poolConfigProjectie);
+  await switchToProjectieDb();
 
   const statement = selectAllFromTableForPlid(
     'protocollering_gebeurtenissen',
@@ -172,8 +172,56 @@ export async function selectProtocolleringBy(
     protocolleringen.push(protocollering);
   });
 
-  await PostgresqlManager.getInstance().close();
-  PostgresqlManager.setup(poolConfig);
+  await switchToHaalCentraalDb();
 
   return protocolleringen;
+}
+
+export async function selectProtocolleringByPlIDAndAfnemerCode(
+  plId: bigint,
+  afnemerCode: number,
+): Promise<Protocollering[]> {
+  await switchToProjectieDb();
+
+  const statement = selectAllFromTableForPlIdAndAfnemerCode(
+    'protocollering_gebeurtenissen',
+    plId,
+    afnemerCode,
+  );
+  const protocolleringen: Protocollering[] = [];
+
+  const result = await PostgresqlManager.getInstance().listExecute(statement);
+
+  result.forEach(row => {
+    const protocollering = new Protocollering(
+      row.get('request_id'),
+      row.get('afnemer_code'),
+      row.get('pl_id'),
+      row.get('request_datum'),
+      row.get('verwerkt'),
+      row.get('request_zoek_rubrieken'),
+      row.get('request_gevraagde_rubrieken'),
+    );
+
+    for (const key of protocollering.getPropertyNames()) {
+      if (!protocollering[key as keyof Protocollering] && row.has(key)) {
+        (protocollering as any)[key] = row.get(key);
+      }
+    }
+    protocolleringen.push(protocollering);
+  });
+
+  await switchToHaalCentraalDb();
+
+  return protocolleringen;
+}
+
+async function switchToProjectieDb() {
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfigProjectie);
+}
+
+async function switchToHaalCentraalDb() {
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfig);
 }
