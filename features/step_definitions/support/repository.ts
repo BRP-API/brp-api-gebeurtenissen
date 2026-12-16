@@ -143,7 +143,7 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
 export async function selectProtocolleringByPlId(
   plId: bigint,
 ): Promise<Protocollering[]> {
-  await switchToProjectieDb();
+  await useProjectieDb();
 
   const statement = selectAllFromTableForPlid(
     'protocollering_gebeurtenissen',
@@ -172,7 +172,7 @@ export async function selectProtocolleringByPlId(
     protocolleringen.push(protocollering);
   });
 
-  await switchToHaalCentraalDb();
+  await useHaalCentraalDb();
 
   return protocolleringen;
 }
@@ -181,7 +181,7 @@ export async function selectProtocolleringByPlIDAndAfnemerCode(
   plId: bigint,
   afnemerCode: number,
 ): Promise<Protocollering[]> {
-  await switchToProjectieDb();
+  await useProjectieDb();
 
   const statement = selectAllFromTableForPlIdAndAfnemerCode(
     'protocollering_gebeurtenissen',
@@ -211,17 +211,17 @@ export async function selectProtocolleringByPlIDAndAfnemerCode(
     protocolleringen.push(protocollering);
   });
 
-  await switchToHaalCentraalDb();
+  await useHaalCentraalDb();
 
   return protocolleringen;
 }
 
-async function switchToProjectieDb() {
+async function useProjectieDb() {
   await PostgresqlManager.getInstance().close();
   PostgresqlManager.setup(poolConfigProjectie);
 }
 
-async function switchToHaalCentraalDb() {
+async function useHaalCentraalDb() {
   await PostgresqlManager.getInstance().close();
   PostgresqlManager.setup(poolConfig);
 }
