@@ -70,9 +70,9 @@ Functionaliteit: Protocolleren van verstrekte gebeurtenissen
       En de abonnee 'jz' van afnemer 'Gemeente Hengelo' heeft een abonnement op de persoon 'Jan' voor de groep 'client'
       En er is een 'nl.brp.verhuisd.intergemeentelijk' gebeurtenis gepubliceerd voor persoon 'Jan'
       Als gebeurtenissen worden gevraagd door abonnee 'jz' van afnemer 'Gemeente Amsterdam'
+      En gebeurtenissen worden gevraagd door abonnee 'jz' van afnemer 'Gemeente Hengelo'
       Dan is geprotocolleerd dat een gebeurtenissen van 'Jan' is verstrekt aan afnemer 'Gemeente Amsterdam'
-      Als gebeurtenissen worden gevraagd door abonnee 'jz' van afnemer 'Gemeente Hengelo'
-      Dan is geprotocolleerd dat een gebeurtenissen van 'Jan' is verstrekt aan afnemer 'Gemeente Hengelo'
+      En is geprotocolleerd dat een gebeurtenissen van 'Jan' is verstrekt aan afnemer 'Gemeente Hengelo'
 
   Regel: Als meerdere abonnees van dezelfde afnemer dezelfde gebeurtenis verstrekt krijgen, dan wordt elke verstrekking geprotocolleerd
 
