@@ -1,0 +1,34 @@
+openapi: 3.1.2
+info: 
+  title: Burgerservicenummer gewijzigd gebeurtenis specificatie
+  version: 1.0.0
+components:
+  schemas:
+    BurgerservicenummerGewijzigd:
+      allOf: 
+        - $ref: 'gebeurtenis-v1.yaml#/components/schemas/Gebeurtenis'
+        - type: object
+          required: 
+            - data
+          properties:
+            data:
+              $ref: '#/components/schemas/BurgerservicenummerGewijzigdData'
+
+    BurgerservicenummerGewijzigdData:
+      type: object
+      properties:
+        c01:
+          $ref: '#/components/schemas/BurgerservicenummerGewijzigdPersoonData'
+      required: 
+        - c01
+
+    BurgerservicenummerGewijzigdPersoonData:
+      allOf:
+        - $ref: '../identificatienummers/anummer-v1.yaml#/components/schemas/AnummerIdentificatieNummers'
+        - type: object
+          properties:
+            e0120: 
+              $ref: '../identificatienummers/burgerservicenummer-v1.yaml#/components/schemas/Burgerservicenummer'
+          required: 
+            - e0110
+            - e0120
