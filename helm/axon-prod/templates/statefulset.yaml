@@ -102,6 +102,8 @@ spec:
               mountPath: /axonserver/config
             - name: transformation
               mountPath: /axonserver/transformation
+            - name: plugins-cache
+              mountPath: /plugins/cache
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -169,6 +171,19 @@ spec:
             storage: {{ .Values.persistence.config.size }}
     - metadata:
         name: transformation
+        labels:
+          {{- include "axon-prod.selectorLabels" . | nindent 10 }}
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.config.accessModes | nindent 10 }}
+        {{- if .Values.persistence.config.storageClassName }}
+        storageClassName: {{ .Values.persistence.config.storageClassName }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.config.size }}
+    - metadata:
+        name: plugins-cache
         labels:
           {{- include "axon-prod.selectorLabels" . | nindent 10 }}
       spec:
