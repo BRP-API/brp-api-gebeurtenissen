@@ -1,24 +1,8 @@
 # Getting Started
 
-### Aanmaken van een Personal access token in GitHub
+### Inloggen bij GitHub Container Registry (ghcr.io)
 
-- Navigeer naar GitHub en login
-- Navigeer naar [Personal access tokens (classic)](https://github.com/settings/tokens)
-- Klik op `Generate new token` dropdown button en selecteer `Generate new token (classic)` om de **New personal access token (classic)** scherm te openen.
-
-
-In de **New personal access token (classic)** scherm
-- geef de token een naam (bijv. Docker GHCR Access) in het *Note* veld
-- selecteer *read:packages* scope. Deze staat onder de *write:packages scope
-
-noteer de gegenereerde token
-
-### Login met Docker op GitHub Container Registry (ghcr.io)
-
-Voer de volgende statement uit:
-```
-docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
-```
+Een deel van de container images is private. Log daarom eerst eenmalig in bij GHCR, zie [Inloggen bij GHCR](https://github.com/BRP-API/brp-shared/blob/main/docs/ghcr-inloggen.md).
 
 ### Starten containers
 

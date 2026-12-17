@@ -1,33 +1,12 @@
 # Run in Docker
 
 De container images voor BRP API Gebeurtenissen zijn gepubliceerd in de Github Container Registry (`ghcr.io`).
-Een aantal repositories zijn private. Om die container images te kunnen pullen moet je ingelogd zijn bij de registry host. Dit kan je doen door in te loggen met een Personal Access Token (PAT).
+Een aantal images is private. Om die te kunnen pullen, moet je ingelogd zijn bij GHCR.
 
 ## Stappen om keten BRP API Gebeurtenissen in Docker te draaien
 
-### (Optioneel) uitloggen bij registry host
-```bash
-docker logout ghcr.io
-```
-
-### Aanmaken PAT
-Maak een classic token aan op https://github.com/settings/apps.
-Ga naar Personal access tokens > Tokens (classic) > Generate new token > Generate new token (classic).
-Selecteer de scope `write:packages`.
-
-### Inloggen bij registry host
-```bash
-# zet een environment variable met je token en login
-export TOKEN='<token>'
-echo "$TOKEN" | docker login ghcr.io -u <gebruikersnaam> --password-stdin
-```
-
-> Op Windows PowerShell kun je in plaats daarvan gebruiken:
->
-> ```powershell
-> $env:TOKEN = '<token>'
-> echo $env:TOKEN | docker login ghcr.io -u <gebruikersnaam> --password-stdin
-> ```
+### Inloggen bij GHCR
+Log eenmalig in bij GHCR, zie [Inloggen bij GHCR](https://github.com/BRP-API/brp-shared/blob/main/docs/ghcr-inloggen.md).
 
 ### Container images pullen en starten
 ```bash
