@@ -142,7 +142,7 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
 }
 
 export async function selectProtocolleringByPlId(
-  plId: number,
+  plId: bigint,
 ): Promise<Protocollering[]> {
   await useProjectieDb();
 
@@ -154,7 +154,7 @@ export async function selectProtocolleringByPlId(
 }
 
 export async function selectProtocolleringByPlIDAndAfnemerCode(
-  plId: number,
+  plId: bigint,
   afnemerCode: number,
 ): Promise<Protocollering[]> {
   await useProjectieDb();
