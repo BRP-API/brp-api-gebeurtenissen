@@ -281,7 +281,7 @@ export function selectFieldFromTableForPlid(
 
 export function selectAllFromTableForPlidAndVolgNr(
   table: string,
-  plid: number,
+  plid: bigint,
   volgNr: number,
 ): SqlStatement {
   const statementText = `SELECT *
@@ -292,10 +292,21 @@ export function selectAllFromTableForPlidAndVolgNr(
 
 export function selectAllFromTableForPlid(
   table: string,
-  plid: number,
+  plid: bigint,
 ): SqlStatement {
   const statementText = `SELECT *
                          FROM public.${table}
                          WHERE pl_id = $1`;
   return new SqlStatement(statementText, [plid]);
+}
+
+export function selectAllFromTableForPlIdAndAfnemerCode(
+  table: string,
+  plid: bigint,
+  afnemerCode: number,
+): SqlStatement {
+  const statementText = `SELECT *
+                         FROM public.${table}
+                         WHERE pl_id = $1 AND afnemer_code = $2`;
+  return new SqlStatement(statementText, [plid, afnemerCode]);
 }

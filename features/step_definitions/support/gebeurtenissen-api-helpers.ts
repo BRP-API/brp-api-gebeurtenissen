@@ -1,7 +1,7 @@
 import {Afnemer} from '../brp/afnemer-entity.js';
 import {Persoon} from '../brp/persoon-entity.js';
 import {logger} from './logger.js';
-import {getClientAccessToken} from './oauth-helpers.js';
+import {getClientAccessToken, xRequestId} from './oauth-helpers.js';
 import {BrpApiDatum, VolledigeDatum} from '../brp-api/brp-api-datum.js';
 
 export async function raadpleegGebeurtenissenVoorAbonnee(
@@ -55,6 +55,7 @@ export async function raadpleegGebeurtenissenVoorAbonnee(
       method: 'GET',
       headers: {
         Authorization: `Bearer ${accessToken}`,
+        'x-request-id': xRequestId(),
       },
     },
   );
@@ -66,7 +67,6 @@ export async function raadpleegGebeurtenissenVoorAbonnee(
   logger.info(
     `GET /api/brp/abonnees/${abonneeNaam}/gebeurtenissen${uriParamsString} >>> status: ${response.status}`,
   );
-
   return {body: await response.json(), statusCode: response.status};
 }
 
