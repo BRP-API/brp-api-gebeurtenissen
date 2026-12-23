@@ -7,9 +7,9 @@ CREATE TABLE public.protocollering_gebeurtenissen
 	request_zoek_rubrieken      text,
 	request_gevraagde_rubrieken text,
 	verwerkt                    boolean                     			  DEFAULT false
-)
-PARTITION BY RANGE (request_datum);
+) PARTITION BY RANGE (request_datum);
 
+CREATE TABLE public.protocollering_gebeurtenissen_default PARTITION OF public.protocollering_gebeurtenissen DEFAULT;
 
 ALTER TABLE public.protocollering_gebeurtenissen
 	OWNER TO brp_gebeurtenissen_eigenaar;
