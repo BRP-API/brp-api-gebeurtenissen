@@ -3,6 +3,7 @@ import {Afnemer} from '../brp/afnemer-entity.js';
 import {Persoon} from '../brp/persoon-entity.js';
 //import {logger} from './logger.js';
 import {PostgresqlManager} from './postgresql-manager.js';
+import {Protocollering} from '../brp/protocollering-entity.js';
 import {
   createLo3AdresInsertStatement,
   createLo3AdresUpdateStatement,
@@ -16,7 +17,11 @@ import {
   createLo3PersoonDeleteStatements,
   createLo3PersoonLijstUpdateStatement,
   createLo3PersoonUpdateStatement,
+  selectAllFromTableForPlid,
+  selectAllFromTableForPlIdAndAfnemerCode,
+  SqlStatement,
 } from './sql-statements-factory.js';
+import {poolConfig, poolConfigProjectie} from './postgresql-config.js';
 
 export async function createAdres(adres: Adres): Promise<Adres> {
   const statement = createLo3AdresInsertStatement(adres);
@@ -134,4 +139,71 @@ export async function deletePersoon(persoon: Persoon): Promise<void> {
   for (const statement of statements) {
     await PostgresqlManager.getInstance().execute(statement);
   }
+}
+
+export async function selectProtocolleringByPlId(
+  plId: bigint,
+): Promise<Protocollering[]> {
+  await useProjectieDb();
+
+  const statement = selectAllFromTableForPlid(
+    'protocollering_gebeurtenissen',
+    plId,
+  );
+  return getProtocolleringen(statement);
+}
+
+export async function selectProtocolleringByPlIDAndAfnemerCode(
+  plId: bigint,
+  afnemerCode: number,
+): Promise<Protocollering[]> {
+  await useProjectieDb();
+
+  const statement = selectAllFromTableForPlIdAndAfnemerCode(
+    'protocollering_gebeurtenissen',
+    plId,
+    afnemerCode,
+  );
+  return getProtocolleringen(statement);
+}
+
+async function useProjectieDb() {
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfigProjectie);
+}
+
+async function useHaalCentraalDb() {
+  await PostgresqlManager.getInstance().close();
+  PostgresqlManager.setup(poolConfig);
+}
+
+async function getProtocolleringen(
+  statement: SqlStatement,
+): Promise<Protocollering[]> {
+  const protocolleringen: Protocollering[] = [];
+
+  const result = await PostgresqlManager.getInstance().listExecute(statement);
+
+  result.forEach(row => {
+    const protocollering = new Protocollering(
+      row.get('request_id'),
+      row.get('afnemer_code'),
+      row.get('pl_id'),
+      row.get('request_datum'),
+      row.get('verwerkt'),
+      row.get('request_zoek_rubrieken'),
+      row.get('request_gevraagde_rubrieken'),
+    );
+
+    for (const key of protocollering.getPropertyNames()) {
+      if (!protocollering[key as keyof Protocollering] && row.has(key)) {
+        (protocollering as any)[key] = row.get(key);
+      }
+    }
+    protocolleringen.push(protocollering);
+  });
+
+  await useHaalCentraalDb();
+
+  return protocolleringen;
 }

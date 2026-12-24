@@ -331,3 +331,7 @@ export async function fetchClientVoorAfnemer(afnemer: Afnemer): Promise<any> {
   const clients: any = await response.json();
   return clients[0];
 }
+
+export function xRequestId() {
+  return '7c4a8d09-ca38-4aa6-8b8e-1c3d5e84b2f0';
+}
