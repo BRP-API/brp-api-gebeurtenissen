@@ -1,0 +1,44 @@
+# brp-specs-runner: cucumber-js met de step definitions voor de BRP-API's, als container image. Draait de features in
+# de chapter-mappen (zoals features/abonnees-beheren) in een eigen keten, los van de oude e2e-features. Starten via
+# scripts/specs-runner-verify.sh, dat ook bepaalt welke compose-bestanden bij die keten horen.
+#
+# Het image komt uit brp-specs-runner (ghcr.io/brp-api/brp-specs-runner) en is private: log eerst in bij GHCR, zie
+#   https://github.com/BRP-API/brp-shared/blob/main/docs/ghcr-inloggen.md
+#
+# Security: alleen voor lokaal gebruik en CI. Het wachtwoord van de projecties-db is dat van de testomgeving (zie
+# .docker/scripts/projecties-db/init-user-db.sql).
+services:
+  # Een eigen versie van de gebeurtenissen-API voor deze keten, los van de versie in .docker/gebeurtenissen.yml voor de
+  # oude e2e-features. Zo kan de specs-runner een nieuwere API testen zonder dat de oude features erdoor falen.
+  gebeurtenissen:
+    image: ghcr.io/brp-api/brp-api-gebeurtenissen:0.0.1-20261229070718
+
+  specs-runner:
+    # Een vaste versie, geen `latest`. De workflow pin-container-images zet hier de nieuwste versie.
+    image: ghcr.io/brp-api/brp-specs-runner:0.1.0-20261228172520
+    # Niet starten met `docker compose up`: dit is een run die eindigt, geen service.
+    profiles: [specs-runner]
+    volumes:
+      # Alleen lezen: de specs-runner leest de features, en schrijft niets in de repo.
+      - ../features:/specs/features:ro
+    environment:
+      # De services op hun naam en poort binnen brp-api-network, niet via localhost.
+      MUTATIE_BASE_URL: http://mutatie-service:8000
+      GEBEURTENISSEN_BASE_URL: http://gebeurtenissen:8080
+      KEYCLOAK_BASE_URL: http://keycloak:8080
+      PROJECTIES_PG_HOST: db
+      PROJECTIES_PG_USER: brp_gebeurtenissen_eigenaar
+      PROJECTIES_PG_PASSWORD: riot-antihero-moustache
+    # Security: defense in depth. Een alleen-lezen bestandssysteem, geen Linux capabilities en geen extra rechten via
+    # setuid/setgid-binaries; de specs-runner doet alleen HTTP-requests en database-queries.
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - brp-api-network
+
+networks:
+  brp-api-network:
+    name: brp-api-network

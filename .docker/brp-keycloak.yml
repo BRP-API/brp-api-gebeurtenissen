@@ -1,0 +1,47 @@
+# Keycloak met de realm brp-api en de afnemers van brp-specs-runner (Gemeente Amsterdam, Gemeente Rotterdam), voor de
+# keten van de specs-runner (scripts/specs-runner-verify.sh). In die keten vervangt dit bestand .docker/keycloak.yml;
+# de service heet daarom ook `keycloak`.
+#
+# Niet voor de oude e2e-features: hun step definitions maken zelf een client 'Gemeente Amsterdam' aan, en die bestaat
+# hier al.
+#
+# Het image komt uit brp-shared-test-containers (ghcr.io/brp-api/brp-keycloak); daar staat ook hoe het gebouwd wordt
+# (.docker/keycloak/README.md). Het is private: log eerst in bij GHCR, zie
+#   https://github.com/BRP-API/brp-shared/blob/main/docs/ghcr-inloggen.md
+#
+# Security: alleen voor lokaal gebruik en CI. De test-clients hebben een bekend secret en de beheerder een zwak
+# standaardwachtwoord.
+services:
+  keycloak:
+    container_name: keycloak
+    # Een vaste versie, geen `latest`. De workflow pin-container-images zet hier de nieuwste versie.
+    image: ghcr.io/brp-api/brp-keycloak:0.1.0-20261228070635
+    environment:
+      # De naam waaronder andere containers Keycloak vinden. De `iss` in een token is daardoor altijd
+      # http://keycloak:8080/realms/brp-api, ook als je het token vanaf je eigen machine via localhost ophaalt.
+      KC_HOSTNAME: keycloak
+      KC_HOSTNAME_PORT: 8080
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "true"
+      # Security: admin/admin is een bewust zwakke standaard voor lokaal gebruik. Overschrijf via .env of
+      # omgevingsvariabelen.
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-admin}
+      KC_LOG_LEVEL: info
+    healthcheck:
+      # Het image heeft geen curl of wget; daarom een HTTP-request via bash /dev/tcp naar de beheerpoort 9000.
+      test: [ "CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/9000; printf \"GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3; grep -q \"HTTP/1.1 200\" <&3'" ]
+      interval: 15s
+      timeout: 2s
+      retries: 15
+    ports:
+      # Security: alleen binden aan localhost. Containers op brp-api-network verbinden direct via keycloak:8080.
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      # Security: geen extra rechten via setuid/setgid-binaries (defense in depth).
+      - no-new-privileges:true
+    networks:
+      - brp-api-network
+
+networks:
+  brp-api-network:
+    name: brp-api-network

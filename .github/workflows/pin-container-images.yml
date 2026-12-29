@@ -37,6 +37,9 @@ env:
   IMAGES: |
     ghcr.io/brp-api/gebeurtenis-mutatie-service .docker/gebeurtenissen-mutatie-service.yml
     ghcr.io/brp-api/brp-api-gebeurtenissen .docker/gebeurtenissen.yml
+    ghcr.io/brp-api/brp-keycloak .docker/brp-keycloak.yml
+    ghcr.io/brp-api/brp-specs-runner .docker/specs-runner.yml
+    ghcr.io/brp-api/brp-api-gebeurtenissen .docker/specs-runner.yml
 
 jobs:
   pin:
@@ -62,8 +65,8 @@ jobs:
         # register, zonder het image te downloaden en zonder Docker-daemon.
         # Het staat standaard op de ubuntu-latest runner. Het script gebruikt
         # 'skopeo inspect'; deze login geeft het daarvoor leesrechten op ghcr.io.
-        # Nu zijn de images publiek en werkt lezen ook zonder login, maar zo
-        # blijft de workflow werken als ze privé worden.
+        # brp-keycloak en brp-specs-runner zijn private: deze repo heeft per
+        # package leesrecht nodig (Package settings → Manage Actions access).
         # Security: het token gaat via stdin (--password-stdin), zodat het niet
         # als argument in de proceslijst of in logs verschijnt.
         run: |

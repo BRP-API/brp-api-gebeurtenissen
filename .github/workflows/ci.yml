@@ -104,3 +104,40 @@ jobs:
         if: always()
         run: |
           ./scripts/containers-stop.sh
+
+  # De features in de chapter-mappen, met het image van brp-specs-runner. In een eigen keten (brp-keycloak en een eigen
+  # versie van de gebeurtenissen-API), zodat deze job en de job validate elkaar niet in de weg zitten.
+  specs-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Security: alleen lezen: de code, en de private images op GHCR.
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      # Security: de actions zijn gepind op een volledige commit-SHA; de comment met de versie is voor de leesbaarheid.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Security: het token niet in .git/config achterlaten.
+          persist-credentials: false
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Valideer features met brp-specs-runner
+        run: ./scripts/specs-runner-verify.sh
+
+      - name: Logs van de keten
+        if: failure()
+        run: ./scripts/specs-runner-compose.sh logs gebeurtenissen keycloak
+
+      - name: Stop containers
+        if: always()
+        run: ./scripts/specs-runner-stop.sh
