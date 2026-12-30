@@ -18,7 +18,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # De mappen met features voor de specs-runner. De oude e2e-features (features/e2e) horen er niet bij.
-readonly CHAPTERS=(features/abonnees-beheren)
+readonly CHAPTERS=(features/abonnees-beheren features/groepen-beheren)
 
 readonly READINESS_URL="http://localhost:8002/actuator/health/readiness"
 
