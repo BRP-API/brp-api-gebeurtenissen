@@ -11,7 +11,7 @@ services:
   # Een eigen versie van de gebeurtenissen-API voor deze keten, los van de versie in .docker/gebeurtenissen.yml voor de
   # oude e2e-features. Zo kan de specs-runner een nieuwere API testen zonder dat de oude features erdoor falen.
   gebeurtenissen:
-    image: ghcr.io/brp-api/brp-api-gebeurtenissen:0.0.1-20261229070718
+    image: ghcr.io/brp-api/brp-api-gebeurtenissen:0.0.1-20261230080015
 
   specs-runner:
     # Een vaste versie, geen `latest`. De workflow pin-container-images zet hier de nieuwste versie.
