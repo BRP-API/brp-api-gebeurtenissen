@@ -8,10 +8,9 @@ zodat ik de groepen van mijn abonnees kan beheren
 
     Scenario: Een afnemer raadpleegt de groepen van een abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'minderjarige'
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'ouder'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groepen 'minderjarige' en 'ouder' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'szw' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' de groepen van de abonnee 'jz' raadpleegt
       Dan bevat de response alleen de groepen
         | naam         |
@@ -27,9 +26,9 @@ zodat ik de groepen van mijn abonnees kan beheren
 
     Scenario: Een andere afnemer heeft een abonnee met dezelfde abonneenaam en met een groep
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'minderjarige'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'minderjarige' toegevoegd
       En de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' de groepen van de abonnee 'jz' raadpleegt
       Dan bevat de response alleen de groepen
         | naam         |
@@ -37,7 +36,7 @@ zodat ik de groepen van mijn abonnees kan beheren
 
     Scenario: Een afnemer raadpleegt de groepen van een abonnee van een andere afnemer
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' de groepen van de abonnee 'jz' raadpleegt
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
 
@@ -49,7 +48,7 @@ zodat ik de groepen van mijn abonnees kan beheren
 
     Scenario: Een afnemer raadpleegt de groepen van een gederegistreerde abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' gederegistreerd
       Als de afnemer 'Gemeente Amsterdam' de groepen van de abonnee 'jz' raadpleegt
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'

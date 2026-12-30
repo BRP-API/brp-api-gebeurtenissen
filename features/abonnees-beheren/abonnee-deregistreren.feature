@@ -24,8 +24,8 @@ zodat een taakapplicatie die geen gebeurtenissen meer nodig heeft, ook geen abon
     @wip
     Scenario: Een afnemer deregistreert een abonnee met twee groepen
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'relatie'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'relatie' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' deregistreert
       Dan is een 'GroepVerwijderd' gebeurtenis gepubliceerd voor de groep 'client' van de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
       En is een 'GroepVerwijderd' gebeurtenis gepubliceerd voor de groep 'relatie' van de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
@@ -71,7 +71,7 @@ zodat een taakapplicatie die geen gebeurtenissen meer nodig heeft, ook geen abon
     @wip
     Scenario: Een opnieuw geregistreerde abonnee heeft niet de groepen van de gederegistreerde abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'minderjarige'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'minderjarige' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' gederegistreerd
       Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
       Dan heeft de abonnee 'jz' van afnemer 'Gemeente Amsterdam' geen groepen
