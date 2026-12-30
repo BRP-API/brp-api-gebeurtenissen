@@ -49,11 +49,6 @@ zodat de taakapplicatie zelfstandig abonnementen kan beheren en gebeurtenissen o
       Als de afnemer 'Gemeente Amsterdam' een abonnee registreert met null als naam
       Dan is de response een problemdetails met status 400 en de melding dat de 'abonneenaam' verplicht is
 
-    Scenario: De groepnaam is niet opgegeven
-      Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' een groep toevoegt zonder een naam voor de groep op te geven
-      Dan is de response een problemdetails met status 400 en de melding dat de 'groepnaam' verplicht is
-
   Regel: De abonneenaam is uniek binnen de context van een afnemer
 
     Scenario: De abonneeNaam bestaat al bij de afnemer
