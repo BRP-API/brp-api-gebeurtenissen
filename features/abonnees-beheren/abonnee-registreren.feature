@@ -62,7 +62,35 @@ zodat de taakapplicatie zelfstandig abonnementen kan beheren en gebeurtenissen o
       Dan is de response een problemdetails met status 409 en de melding dat er al een 'abonnee' bestaat met de opgegeven 'abonneenaam'
 
     @wip
+    Scenario: Een afnemer registreert dezelfde abonnee twee keer tegelijk
+      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' twee keer tegelijk registreert
+      Dan is de response op één van de requests '201 Created'
+      En is de response op het andere request een problemdetails met status 409 en de melding dat er al een 'abonnee' bestaat met de opgegeven 'abonneenaam'
+      En heeft de afnemer 'Gemeente Amsterdam' de abonnee 'jz'
+
+    @wip
     Scenario: De opgegeven abonneenaam is al geregistreerd als abonnee door een andere afnemer
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
       Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
       Dan is een 'AbonneeGeregistreerd' gebeurtenis gepubliceerd met abonneeNaam 'jz' voor afnemer 'Gemeente Amsterdam'
+
+  Regel: Gelijktijdige registraties van verschillende abonnees zitten elkaar niet in de weg
+
+    @wip
+    Scenario: Een afnemer registreert twee verschillende abonnees tegelijk
+      Als de afnemer 'Gemeente Amsterdam' de abonnees 'jz' en 'wmo' tegelijk registreert
+      Dan is de response op beide requests '201 Created'
+
+    @wip
+    Scenario: Twee afnemers registreren tegelijk een abonnee met dezelfde abonneenaam
+      Als de afnemers 'Gemeente Amsterdam' en 'Gemeente Rotterdam' tegelijk de abonnee 'jz' registreren
+      Dan is de response op beide requests '201 Created'
+
+  Regel: De abonneenaam van een gederegistreerde abonnee kan opnieuw worden geregistreerd
+
+    @wip
+    Scenario: Een afnemer registreert een abonnee opnieuw na het deregistreren
+      Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
+      En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' gederegistreerd
+      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' registreert
+      Dan is de response '201 Created'
