@@ -19,6 +19,17 @@ zodat een taakapplicatie die geen gebeurtenissen meer nodig heeft, ook geen abon
       Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' deregistreert
       Dan is een 'AbonneeGederegistreerd' gebeurtenis gepubliceerd voor de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
 
+  Regel: Een 'GroepVerwijderd' gebeurtenis wordt gepubliceerd voor elke groep van de abonnee wanneer de abonnee succesvol is gederegistreerd
+
+    @wip
+    Scenario: Een afnemer deregistreert een abonnee met twee groepen
+      Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'relatie'
+      Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' deregistreert
+      Dan is een 'GroepVerwijderd' gebeurtenis gepubliceerd voor de groep 'client' van de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
+      En is een 'GroepVerwijderd' gebeurtenis gepubliceerd voor de groep 'relatie' van de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
+
   Regel: Alleen een geregistreerde abonnee kan worden gederegistreerd
 
     Scenario: Een afnemer deregistreert een abonnee die hij niet heeft
