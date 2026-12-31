@@ -1,8 +1,8 @@
 # language: nl
 Functionaliteit: Voeg een groep toe aan een abonnee
 Als afnemer van BRP API Gebeurtenissen
-wil ik groepen kunnen toevoegen aan een abonnee
-zodat de abonnee verschillende soorten personen op verschillende gebeurtenistypes kan volgen, bijvoorbeeld cliënten op veel gebeurtenistypes en relaties van cliënten op minder
+wil ik voor elke taak van een abonnee een groep kunnen toevoegen
+zodat ik per taak kan beheren welke gebeurtenistypes de abonnee ontvangt, en de abonnee alleen de gebeurtenissen ontvangt die nodig zijn om de taak uit te voeren
 
   Regel: Een afnemer kan een groep toevoegen aan een geregistreerde abonnee
 
