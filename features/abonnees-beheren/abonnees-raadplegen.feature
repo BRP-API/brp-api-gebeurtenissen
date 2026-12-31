@@ -19,7 +19,7 @@ zodat ik mijn abonnees kan beheren
       Als de afnemer 'Gemeente Amsterdam' zijn abonnees raadpleegt
       Dan bevat de response geen abonnees
 
-  Regel: Een afnemer ontvangt alleen zijn eigen abonnees
+  Regel: Een afnemer kan alleen eigen abonnees raadplegen
 
     Scenario: Een andere afnemer heeft ook een abonnee geregistreerd
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd

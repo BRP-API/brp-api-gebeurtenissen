@@ -120,7 +120,7 @@ zodat de abonnee gebeurtenissen van die types krijgt van de personen die op de g
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' het gebeurtenistype 'verhuisd intergemeentelijk' aan de groep 'client' toevoegt
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
 
-  Regel: Een afnemer voegt alleen een gebeurtenistype toe aan een groep van zijn eigen abonnee
+  Regel: Een afnemer kan alleen een gebeurtenistype toevoegen aan een groep van een eigen abonnee
 
     Scenario: Een afnemer voegt een gebeurtenistype toe aan een groep van een abonnee van een andere afnemer
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd

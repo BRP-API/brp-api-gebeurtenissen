@@ -34,7 +34,7 @@ zodat ik de groepen van mijn abonnees kan beheren
         | gebeurtenistype            |
         | verhuisd intergemeentelijk |
 
-  Regel: Een afnemer ontvangt alleen de gebeurtenistypes in een groep van zijn eigen abonnee
+  Regel: Een afnemer kan alleen de gebeurtenistypes raadplegen in een groep van een eigen abonnee
 
     Scenario: Een andere afnemer heeft een gelijknamige abonnee met een gelijknamige groep
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
