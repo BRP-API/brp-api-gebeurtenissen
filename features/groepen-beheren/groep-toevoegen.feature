@@ -88,7 +88,7 @@ zodat ik per taak kan beheren welke gebeurtenistypes de abonnee ontvangt, en de 
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' toevoegt
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
 
-  Regel: Een afnemer voegt alleen een groep toe aan zijn eigen abonnee
+  Regel: Een afnemer kan alleen een groep toevoegen aan een eigen abonnee
 
     Scenario: Een afnemer voegt een groep toe aan een abonnee van een andere afnemer
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd

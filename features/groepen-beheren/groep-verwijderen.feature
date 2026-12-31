@@ -57,7 +57,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
 
-  Regel: Een afnemer verwijdert alleen een groep van zijn eigen abonnee
+  Regel: Een afnemer kan alleen een groep verwijderen van een eigen abonnee
 
     Scenario: Een afnemer verwijdert een groep die alleen een gelijknamige abonnee van een andere afnemer heeft
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd

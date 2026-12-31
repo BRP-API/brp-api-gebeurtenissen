@@ -22,7 +22,7 @@ zodat ik de groepen van mijn abonnees kan beheren
       Als de afnemer 'Gemeente Amsterdam' de groepen van de abonnee 'jz' raadpleegt
       Dan bevat de response geen groepen
 
-  Regel: Een afnemer ontvangt alleen de groepen van zijn eigen abonnee
+  Regel: Een afnemer kan alleen de groepen raadplegen van een eigen abonnee
 
     Scenario: Een andere afnemer heeft een abonnee met dezelfde abonneenaam en met een groep
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd

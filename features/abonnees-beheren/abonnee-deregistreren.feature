@@ -43,7 +43,7 @@ zodat een taakapplicatie die geen gebeurtenissen meer nodig heeft, ook geen abon
       Als de afnemer 'Gemeente Amsterdam' de abonnee 'jz' deregistreert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
 
-  Regel: Een abonnee van een andere afnemer wordt niet gederegistreerd
+  Regel: Een afnemer kan alleen een eigen abonnee deregistreren
 
     @wip
     Scenario: Een afnemer deregistreert een abonnee van een andere afnemer
