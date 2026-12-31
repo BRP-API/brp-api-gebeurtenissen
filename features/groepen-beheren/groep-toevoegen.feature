@@ -58,20 +58,20 @@ zodat de abonnee verschillende soorten personen op verschillende gebeurtenistype
 
     Scenario: De abonnee heeft al een groep met de opgegeven groepnaam
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' toevoegt
       Dan is de response een problemdetails met status 409 en de melding dat er al een 'groep' bestaat met de opgegeven 'groepnaam'
 
     Scenario: Een andere abonnee van de afnemer heeft al een groep met de opgegeven groepnaam
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'szw' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' toevoegt
       Dan is de response '201 Created'
 
     Scenario: Een abonnee met dezelfde abonneenaam van een andere afnemer heeft al een groep met de opgegeven groepnaam
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' toevoegt
       Dan is de response '201 Created'

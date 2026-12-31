@@ -9,7 +9,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
 
     Scenario: Een afnemer verwijdert een groep van een abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is de response '204 No Content'
 
@@ -18,7 +18,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
     @wip
     Scenario: Een afnemer verwijdert een groep van een abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is een 'GroepVerwijderd' gebeurtenis gepubliceerd voor de groep 'client' van de abonnee 'jz' van afnemer 'Gemeente Amsterdam'
 
@@ -26,20 +26,20 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
 
     Scenario: Een afnemer verwijdert een groep die de abonnee niet heeft
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'relatie' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
 
     Scenario: Een afnemer verwijdert een groep die alleen een andere abonnee van de afnemer heeft
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'szw' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'relatie'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'szw' de groep 'relatie' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'relatie' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
 
     Scenario: Een afnemer verwijdert een groep die al is verwijderd
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' verwijderd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
@@ -52,7 +52,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
 
     Scenario: Een afnemer verwijdert een groep van een gederegistreerde abonnee
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' gederegistreerd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
@@ -62,14 +62,14 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
     Scenario: Een afnemer verwijdert een groep die alleen een gelijknamige abonnee van een andere afnemer heeft
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
       En de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'relatie'
+      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'relatie' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'relatie' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
       En heeft de abonnee 'jz' van afnemer 'Gemeente Rotterdam' de groep 'relatie'
 
     Scenario: Een afnemer verwijdert een groep van een abonnee van een andere afnemer
       Gegeven de afnemer 'Gemeente Rotterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Rotterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'abonnee' bestaat voor de opgegeven 'abonneenaam'
       En heeft de abonnee 'jz' van afnemer 'Gemeente Rotterdam' de groep 'client'
@@ -79,7 +79,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
 
     Scenario: De abonnee heeft de verwijderde groep niet meer
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' verwijdert
       Dan heeft de abonnee 'jz' van afnemer 'Gemeente Amsterdam' geen groepen
 
@@ -94,7 +94,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
     Scenario: Een afnemer abonneert een persoon op een verwijderde groep
       Gegeven de persoon 'Jan' is geregistreerd in de BRP
       En de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' verwijderd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de persoon 'Jan' op de groep 'client' abonneert
       Dan is de response een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
@@ -104,7 +104,7 @@ en zodat de abonnee geen gebeurtenissen meer krijgt van de personen die op de ve
     @wip
     Scenario: Een afnemer verwijdert dezelfde groep twee keer tegelijk
       Gegeven de afnemer 'Gemeente Amsterdam' heeft de abonnee 'jz' geregistreerd
-      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client'
+      En de afnemer 'Gemeente Amsterdam' heeft bij de abonnee 'jz' de groep 'client' toegevoegd
       Als de afnemer 'Gemeente Amsterdam' bij de abonnee 'jz' de groep 'client' twee keer tegelijk verwijdert
       Dan is de response op één van de requests '204 No Content'
       En is de response op het andere request een problemdetails met status 404 en de melding dat er geen 'groep' bestaat voor de opgegeven 'groepnaam'
