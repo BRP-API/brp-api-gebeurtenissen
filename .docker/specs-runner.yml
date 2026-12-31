@@ -15,7 +15,7 @@ services:
 
   specs-runner:
     # Een vaste versie, geen `latest`. De workflow pin-container-images zet hier de nieuwste versie.
-    image: ghcr.io/brp-api/brp-specs-runner:0.1.0-20261231082715
+    image: ghcr.io/brp-api/brp-specs-runner:0.1.0-20261231113040
     # Niet starten met `docker compose up`: dit is een run die eindigt, geen service.
     profiles: [specs-runner]
     volumes:

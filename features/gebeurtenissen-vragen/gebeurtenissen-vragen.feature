@@ -34,7 +34,6 @@ zodat ik die gebeurtenissen asynchroon kan verwerken
 
   Regel: Een abonnee ontvangt geen gebeurtenissen die hebben plaatsgevonden nadat het gebeurtenistype is verwijderd uit de groep waarop de persoon is geabonneerd
 
-    @wip
     Scenario: Het gebeurtenistype is uit de groep verwijderd voordat de gebeurtenis plaatsvond
       Gegeven de persoon 'Jan' is geregistreerd in de BRP
       En de abonnee 'jz' van afnemer 'Gemeente Amsterdam' is in de groep 'client' geabonneerd op 'verhuisd intergemeentelijk' gebeurtenissen van 'Jan'
@@ -43,7 +42,6 @@ zodat ik die gebeurtenissen asynchroon kan verwerken
       Als de abonnee 'jz' van afnemer 'Gemeente Amsterdam' gebeurtenissen vraagt
       Dan bevat de response 0 gebeurtenissen van 'Jan'
 
-    @wip
     Scenario: De persoon is ook geabonneerd op een andere groep met het gebeurtenistype
       Gegeven de persoon 'Jan' is geregistreerd in de BRP
       En de abonnee 'jz' van afnemer 'Gemeente Amsterdam' is in de groep 'client' geabonneerd op 'verhuisd intergemeentelijk' gebeurtenissen van 'Jan'
@@ -55,7 +53,6 @@ zodat ik die gebeurtenissen asynchroon kan verwerken
 
   Regel: Een abonnee ontvangt de gebeurtenissen die hebben plaatsgevonden voordat het gebeurtenistype uit de groep werd verwijderd
 
-    @wip
     Scenario: Het gebeurtenistype is uit de groep verwijderd nadat de gebeurtenis plaatsvond
       Gegeven de persoon 'Jan' is geregistreerd in de BRP
       En de abonnee 'jz' van afnemer 'Gemeente Amsterdam' is in de groep 'client' geabonneerd op 'verhuisd intergemeentelijk' gebeurtenissen van 'Jan'
